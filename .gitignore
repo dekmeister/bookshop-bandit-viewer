@@ -21,6 +21,3 @@ review.html
 
 # Real server config (deploy/nginx.conf.example is committed)
 /deploy/*.conf
-
-# Deploy script: names the hosting account and server, kept locally only
-scripts/deploy.sh

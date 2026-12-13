@@ -42,6 +42,15 @@ node scripts/scan-check.mjs      # scan flow with a fake camera and stubbed Barc
 
 `VIEWER_DATA` picks the data the dev/preview server serves: `dev-data/sample` (default), `dev-data/partial` (one collection fails to load), or `../bookshop-bandit/fixtures/merge`.
 
+## Releases and deployment
+
+Full steps are in README "Deploying".
+
+- A release is a semver tag: `npm version patch|minor|major` on `main`, then `git push --follow-tags`. `.github/workflows/release.yml` builds only on `vX.Y.Z` tags and checks the tag against `package.json`, whose version the app shows. Tagging and pushing are the user's call, like any push.
+- The web host installs a release with `deploy/update-viewer.sh`, run there by the user. The host has no build step. `deploy/htaccess` ships in the release and must keep `camera=(self)`, or scanning breaks.
+- Collection data is published by `bookshop-bandit publish`, never from this repo. Don't add a deploy or upload script here.
+- The repo is public: keep host names, accounts and server paths out of it.
+
 ## Architecture
 
 **Data pipeline** (`src/data/`, pure functions, all unit-tested):

@@ -3,7 +3,7 @@
 # Needs curl, tar, sha256sum and rsync; no Node.
 #
 #   ./update-viewer.sh /path/to/site            # latest release
-#   ./update-viewer.sh /path/to/site build-12   # a given one, e.g. to roll back
+#   ./update-viewer.sh /path/to/site v0.1.0     # a given one, e.g. to roll back
 #
 # instances.json and instances/ in the site directory are left alone.
 set -eu

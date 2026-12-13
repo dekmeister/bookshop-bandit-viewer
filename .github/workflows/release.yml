@@ -1,11 +1,10 @@
-# Test and build the viewer on every push to main, and attach the built site to
-# a release. deploy/update-viewer.sh on the web host downloads the latest one.
+# On a version tag (v1.2.3): test and build the viewer, and attach the built
+# site to a release. deploy/update-viewer.sh on the web host downloads the latest.
 name: Release viewer
 
 on:
   push:
-    branches: [main]
-  workflow_dispatch:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
 
 permissions:
   contents: write
@@ -21,6 +20,14 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      # The app shows the package.json version, so the tag has to match it.
+      - name: Check version
+        run: |
+          version=v$(node -p 'require("./package.json").version')
+          if [ "$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match package.json ($version)"
+            exit 1
+          fi
       - run: npm ci
       - run: npm test
       - run: npm run build
@@ -34,10 +41,8 @@ jobs:
           tar -czf viewer.tar.gz -C dist .
           sha256sum viewer.tar.gz > viewer.tar.gz.sha256
       - name: Release
-        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "build-$GITHUB_RUN_NUMBER" viewer.tar.gz viewer.tar.gz.sha256 \
-            --target "$GITHUB_SHA" --latest \
-            --title "Build $GITHUB_RUN_NUMBER" --notes "Built from $GITHUB_SHA"
+          gh release create "$GITHUB_REF_NAME" viewer.tar.gz viewer.tar.gz.sha256 \
+            --verify-tag --title "$GITHUB_REF_NAME" --generate-notes

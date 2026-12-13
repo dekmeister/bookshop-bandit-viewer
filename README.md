@@ -40,18 +40,66 @@ node scripts/scan-check.mjs     # scan flow with a fake camera
 
 ## Deploying
 
-The build is static files with no inline script or style, so it runs under
-`Content-Security-Policy: default-src 'self'` plus `img-src` for covers. Put
-`dist/` at the web root next to the collections:
+The viewer and the collections are published separately. The build is static
+files with no inline script or style, so it runs under
+`Content-Security-Policy: default-src 'self'` plus `img-src` for covers. A site
+directory holds:
 
 ```
-/                      index.html, assets/, favicon.svg   (from dist/)
-/instances.json        one JSON object per line: {"slug": "...", "url": "/instances/<slug>/catalogue.json"}
-/instances/<slug>/     each bookshop-bandit instance publishes here
+index.html, assets/, favicon.svg   the viewer, from a release
+instances.json                     one line per collection: {"slug": "...", "url": "instances/<slug>/catalogue.json"}
+instances/<slug>/                  each bookshop-bandit instance publishes here
 ```
 
-Adding a collection means adding a line to `instances.json`. See
-[deploy/](deploy/) for an example list and nginx config.
+`url` is resolved against `instances.json`, so relative paths work wherever the
+site is, including a subfolder.
+
+### Releasing the viewer
+
+On an up-to-date `main`:
+
+```sh
+npm version patch            # or minor, major: bumps package.json, commits, tags
+git push --follow-tags
+```
+
+A `vX.Y.Z` tag starts [the release workflow](.github/workflows/release.yml),
+which tests, builds and attaches `viewer.tar.gz` and its checksum to a GitHub
+release. Pushes without a tag build nothing, and the build fails if the tag does
+not match `package.json`.
+
+### Installing on the web host
+
+[deploy/update-viewer.sh](deploy/update-viewer.sh) needs curl, tar, sha256sum
+and rsync, but no Node. Copy it to the host once, outside the web root:
+
+```sh
+curl -fsSLO https://raw.githubusercontent.com/dekmeister/bookshop-bandit-viewer/main/deploy/update-viewer.sh
+sh update-viewer.sh <site-directory>            # latest release
+sh update-viewer.sh <site-directory> v0.1.0     # a given one, e.g. to roll back
+```
+
+It leaves `instances.json` and `instances/` alone. The release includes
+[deploy/htaccess](deploy/htaccess) as `.htaccess` for Apache hosts; for nginx,
+see [deploy/nginx.conf.example](deploy/nginx.conf.example).
+
+### Publishing a collection
+
+This is done by `bookshop-bandit`, not from this repository. Once per
+collection, create `instances/<slug>/` on the host, add its line to
+`instances.json`, and add an output to the instance's `config.toml`:
+
+```toml
+[[publish.outputs]]
+name = "web"
+format = "json"
+target = "rsync:<user@host>:<site-directory>/instances/<slug>/"
+```
+
+Then `bookshop-bandit publish` uploads the catalogue. The slug appears in the
+public URL and in the catalogue file.
+
+### Build settings
 
 Build-time settings come from the shell or a `.env` file (copy `.env.example`):
 
