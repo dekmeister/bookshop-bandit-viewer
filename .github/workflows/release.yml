@@ -1,0 +1,43 @@
+# Test and build the viewer on every push to main, and attach the built site to
+# a release. deploy/update-viewer.sh on the web host downloads the latest one.
+name: Release viewer
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: release-viewer
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+        env:
+          # Optional repository variables; empty means the built-in default.
+          VITE_SITE_NAME: ${{ vars.VITE_SITE_NAME }}
+          VITE_SITE_PURPOSE: ${{ vars.VITE_SITE_PURPOSE }}
+      - name: Package
+        run: |
+          cp deploy/htaccess dist/.htaccess
+          tar -czf viewer.tar.gz -C dist .
+          sha256sum viewer.tar.gz > viewer.tar.gz.sha256
+      - name: Release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "build-$GITHUB_RUN_NUMBER" viewer.tar.gz viewer.tar.gz.sha256 \
+            --target "$GITHUB_SHA" --latest \
+            --title "Build $GITHUB_RUN_NUMBER" --notes "Built from $GITHUB_SHA"

@@ -1,0 +1,7 @@
+# bookshop-bandit-viewer
+# For Apache hosts; packaged as .htaccess by .github/workflows/release.yml.
+# camera=(self) lets barcode scanning work if a parent directory blocks it.
+Header set Permissions-Policy "camera=(self), microphone=(), geolocation=()"
+<FilesMatch "\.(html|json)$">
+    Header set Cache-Control "no-cache"
+</FilesMatch>
