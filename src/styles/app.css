@@ -379,6 +379,7 @@ a.series-row:hover { color: inherit; background: #F9FAFB; }
 .source-name { font-size: 16px; font-weight: 600; }
 .source-state { font-size: 13px; font-weight: 600; color: var(--ink-2); text-align: right; }
 .source-row.warn .meta, .source-row.warn .source-state { color: var(--missing-ink); }
+.body-2 a { text-decoration: underline; text-underline-offset: 2px; }
 .footnote { padding: 0 4px; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
 .tech-link { font-size: 14px; color: var(--muted); align-self: flex-start; min-height: var(--tap); display: inline-flex; align-items: center; }
 

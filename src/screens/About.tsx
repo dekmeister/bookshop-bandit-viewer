@@ -6,6 +6,9 @@ import { href } from '../lib/router';
 import { useApp } from '../state';
 import { SITE_PURPOSE } from '../config';
 
+const REPO_VIEWER = 'https://github.com/dekmeister/bookshop-bandit-viewer';
+const REPO_BANDIT = 'https://github.com/dekmeister/bookshop-bandit';
+
 function describe(s: SourceStatus): { detail: string; state: string; warn: boolean } {
   if (s.state === 'loaded') {
     const updated = s.builtAt ? `Updated ${shortDate(s.builtAt)}` : 'Loaded';
@@ -69,6 +72,14 @@ export function About() {
       <section class="about-section" aria-labelledby="privacy-title">
         <h2 class="h2" id="privacy-title">Privacy</h2>
         <p class="body-2">No cookies, accounts or tracking. Covers may load from Open Library, which then sees your IP address.</p>
+      </section>
+      <section class="about-section" aria-labelledby="code-title">
+        <h2 class="h2" id="code-title">Code</h2>
+        <p class="body-2">
+          Both parts are open on GitHub: this site is{' '}
+          <a href={REPO_VIEWER} rel="noopener">bookshop-bandit-viewer</a>, and the collections are kept with{' '}
+          <a href={REPO_BANDIT} rel="noopener">bookshop-bandit</a>.
+        </p>
       </section>
       <a class="tech-link" href={href.debug()}>
         Technical details
