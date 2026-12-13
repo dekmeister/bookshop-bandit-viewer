@@ -1,0 +1,178 @@
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { buildCatalogue, formatLabel } from '../src/data/catalogue';
+import { loadAll, parseInstances, isPartial, loadedCount } from '../src/data/load';
+import { answerText, search } from '../src/data/search';
+import { seriesCard } from '../src/data/series';
+import { asIsbn13, editDistance, fold, isBooklandEan } from '../src/data/text';
+import type { Artefact } from '../src/data/types';
+
+const read = (p: string) => JSON.parse(readFileSync(new URL(`../dev-data/sample/${p}`, import.meta.url), 'utf8'));
+const home: Artefact = read('instances/home/catalogue.json');
+const flat: Artefact = read('instances/flat/catalogue.json');
+const NOW = '2026-12-13T12:00:00Z';
+const cat = buildCatalogue([home, flat], NOW);
+const titles = (q: string) => {
+  const a = search(cat, q);
+  return a.kind === 'owned' ? a.results.map((w) => w.title) : a.kind;
+};
+
+describe('text', () => {
+  it('folds accents, case and punctuation', () => {
+    expect(fold('García Márquez')).toBe('garcia marquez');
+    expect(fold('Ursula K. Le Guin')).toBe('ursula k le guin');
+    expect(fold("O'Brien & Co")).toBe('obrien and co');
+  });
+  it('recognises ISBNs, with hyphens, and converts ISBN-10', () => {
+    expect(asIsbn13('978-0-441-47812-5')).toBe('9780441478125');
+    expect(asIsbn13('0441478123')).toBe('9780441478125');
+    expect(asIsbn13('9780441478126')).toBeNull(); // bad check digit
+    expect(asIsbn13('978044147')).toBeNull(); // incomplete
+    expect(isBooklandEan('9780441478125')).toBe(true);
+    expect(isBooklandEan('5012345678900')).toBe(false);
+  });
+  it('edit distance counts a transposition as one', () => {
+    expect(editDistance('guin', 'giun', 1)).toBe(1);
+    expect(editDistance('piranesi', 'piranisi', 2)).toBe(1);
+    expect(editDistance('abc', 'xyz', 1)).toBe(2);
+  });
+  it('normalises formats for display', () => {
+    expect(formatLabel('Hardcover')).toBe('Hardback');
+    expect(formatLabel('Mass Market Paperback')).toBe('Paperback');
+    expect(formatLabel(null)).toBeNull();
+  });
+});
+
+describe('catalogue', () => {
+  it('merges the same work across collections into one stable id', () => {
+    const p = cat.works.filter((w) => w.title === 'Piranesi');
+    expect(p).toHaveLength(1);
+    expect(p[0].editions).toHaveLength(2);
+    expect(p[0].sourceIds).toHaveLength(2);
+    for (const sid of p[0].sourceIds) expect(cat.byId.get(sid)).toBe(p[0]);
+    expect(p[0].id).toBe(p[0].sourceIds[0]);
+  });
+  it('lists formats and genres for the filters', () => {
+    expect(cat.formats).toEqual(['Hardback', 'Paperback']);
+    expect(cat.genres).toContain('Science fiction');
+  });
+  it('joins several authors', () => {
+    expect(cat.works.find((w) => w.title === 'Good Omens')!.authorLine).toBe('Neil Gaiman and Terry Pratchett');
+  });
+});
+
+describe('search', () => {
+  it('matches word prefixes across title, author and series', () => {
+    expect(titles('le guin')).toEqual(['The Dispossessed', 'The Farthest Shore', 'The Left Hand of Darkness', 'A Wizard of Earthsea']); // title order ignores a leading article
+    expect(titles('le gui')).toHaveLength(4);
+    expect(titles('leguin')).toHaveLength(4);
+    expect(titles('murderbot')).toEqual(['All Systems Red', 'Artificial Condition', 'Exit Strategy', 'Network Effect']);
+    expect(titles('marquez')).toEqual(['One Hundred Years of Solitude']);
+  });
+  it('ranks title matches first', () => {
+    expect(titles('piranesi')).toEqual(['Piranesi']);
+    expect((titles('clarke') as string[])[0]).toBe('Jonathan Strange & Mr Norrell');
+  });
+  it('falls back to typo-tolerant matches, marked as closest', () => {
+    const a = search(cat, 'piranisi');
+    expect(a.kind).toBe('owned');
+    expect(a.kind === 'owned' && a.mode).toBe('fuzzy');
+    expect(answerText(a)!.sub).toBe('Closest match for “piranisi”');
+  });
+  it('treats an ISBN as an exact lookup', () => {
+    const a = search(cat, '978-1-250-22986-1');
+    expect(a.kind === 'owned' && a.results[0].title).toBe('Network Effect');
+    expect(answerText(a)!.sub).toBe('Matched by ISBN');
+    const m = search(cat, '9780141439518');
+    expect(m.kind).toBe('missing');
+    // ISBN-10 of an owned edition
+    expect(search(cat, '0441478123').kind).toBe('owned');
+  });
+  it('says not found only from three characters', () => {
+    expect(search(cat, 'zq').kind).toBe('short');
+    expect(search(cat, 'zqx').kind).toBe('missing');
+    expect(answerText(search(cat, 'the lathe of heaven'))).toEqual({
+      heading: 'Not in the collection yet',
+      sub: 'Nothing matches “the lathe of heaven”',
+    });
+    expect(search(cat, '   ').kind).toBe('empty');
+  });
+  it('counts books in the sub-line', () => {
+    expect(answerText(search(cat, 'piranesi'))!.sub).toBe('1 book matches “piranesi”');
+    expect(answerText(search(cat, 'le guin'))!.sub).toBe('4 books match “le guin”');
+  });
+});
+
+describe('series levels', () => {
+  const s = (name: string) => [...cat.series.values()].find((v) => v.name === name)!;
+  it('full: the published list names missing books', () => {
+    const m = s('The Murderbot Diaries');
+    expect(m.level).toBe('full');
+    expect(m.summary).toBe('4 of 7 on the shelf');
+    expect(m.rows.map((r) => [r.n, r.owned])).toEqual([
+      ['1', true], ['2', true], ['3', false], ['4', true], ['5', true], ['6', false], ['7', false],
+    ]);
+    expect(m.rows.find((r) => !r.owned)!.workId).toBeNull();
+    const ne = cat.works.find((w) => w.title === 'Network Effect')!;
+    expect(seriesCard(m, ne)).toEqual({
+      heading: 'Book 5 of The Murderbot Diaries',
+      sub: '4 of 7 on the shelf · see which are missing',
+    });
+  });
+  it('numbered: gaps below the highest owned number', () => {
+    const e = s('Earthsea Cycle');
+    expect(e.level).toBe('numbered');
+    expect(e.summary).toBe('2 on the shelf · number 2 is missing');
+    expect(e.rows.map((r) => [r.n, r.title])).toEqual([
+      ['1', 'A Wizard of Earthsea'], ['2', 'Title not in the catalogue'], ['3', 'The Farthest Shore'],
+    ]);
+    expect(e.note).toMatch(/later books in this series may exist/);
+  });
+  it('unnumbered: owned books by year, no bar', () => {
+    const r = s('Southern Reach');
+    expect(r.level).toBe('unnumbered');
+    expect(r.hasBar).toBe(false);
+    expect(r.rows.every((x) => x.n === null && x.owned)).toBe(true);
+  });
+  it('fractional numbers sort in place and never count as a gap', () => {
+    const arts = structuredClone([home, flat]);
+    const w = arts[0].works.find((x) => x.title === 'The Farthest Shore')!;
+    w.series_index = '1.5';
+    const e = [...buildCatalogue(arts, NOW).series.values()].find((v) => v.name === 'Earthsea Cycle')!;
+    expect(e.rows.map((r) => r.n)).toEqual(['1', '1.5']);
+    expect(e.missingNumbers).toEqual([]);
+  });
+});
+
+describe('loading', () => {
+  const files: Record<string, unknown> = {
+    'http://x/instances.json': '{"slug":"home","url":"/instances/home/catalogue.json"}\n{"slug":"flat","url":"/instances/flat/catalogue.json"}\n{"slug":"gone","url":"/instances/gone/catalogue.json"}\n',
+    'http://x/instances/home/catalogue.json': home,
+    'http://x/instances/flat/catalogue.json': flat,
+  };
+  const fakeFetch = (async (url: string) => {
+    const body = files[url];
+    if (body === undefined) return new Response('nope', { status: 404 });
+    return new Response(typeof body === 'string' ? body : JSON.stringify(body));
+  }) as unknown as typeof fetch;
+
+  it('parses JSON lines and arrays', () => {
+    expect(parseInstances('{"slug":"a","url":"/a"}\n\n# comment\n{"slug":"b","url":"/b"}')).toHaveLength(2);
+    expect(parseInstances('[{"slug":"a","url":"/a"}]')).toEqual([{ slug: 'a', url: '/a' }]);
+  });
+
+  it('marks a collection that fails as not loaded, and the result as partial', async () => {
+    const r = await loadAll({ base: 'http://x/', fetchImpl: fakeFetch, now: NOW });
+    expect(r.sources.map((s) => [s.n, s.state])).toEqual([[1, 'loaded'], [2, 'loaded'], [3, 'failed']]);
+    expect(r.sources[1].stale).toBe(true); // flat built 2 Nov
+    expect(loadedCount(r.sources)).toBe(2);
+    expect(isPartial(r)).toBe(true);
+    expect(r.catalogue.works.length).toBeGreaterThan(15);
+  });
+
+  it('reports a missing instances.json', async () => {
+    const r = await loadAll({ base: 'http://y/', fetchImpl: fakeFetch, now: NOW });
+    expect(r.listError).toMatch(/404/);
+    expect(isPartial(r)).toBe(true);
+  });
+});

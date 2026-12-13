@@ -1,0 +1,45 @@
+# Example nginx site for the viewer. Layout on the server:
+#
+#   /srv/www/                     contents of dist/ (index.html, assets/, favicon.svg)
+#   /srv/www/instances.json       one line per collection, e.g.
+#                                 {"slug": "attic", "url": "/instances/attic/catalogue.json"}
+#   /srv/www/instances/<slug>/    where each bookshop-bandit instance publishes
+#                                 (bookshop-bandit config.toml: target = "rsync:host:/srv/www/instances/<slug>/")
+#
+# The page also carries the CSP as a <meta> tag; the header adds what a meta
+# tag can't (frame-ancestors). Keep img-src in step with VIEWER_IMG_SRC.
+
+server {
+    listen 443 ssl;
+    server_name books.example.org;
+    root /srv/www;
+    index index.html;
+
+    add_header Content-Security-Policy "default-src 'self'; img-src 'self' data: blob: https://covers.openlibrary.org https://archive.org https://*.archive.org; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'" always;
+    add_header Referrer-Policy "no-referrer" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Permissions-Policy "camera=(self), microphone=(), geolocation=()" always;
+
+    # Hashed build assets never change.
+    location /assets/ {
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        add_header Content-Security-Policy "default-src 'self'; frame-ancestors 'none'" always;
+        add_header X-Content-Type-Options "nosniff" always;
+    }
+
+    # Collections are replaced in place (rename, manifest last): always revalidate.
+    location ~ ^/(instances\.json|instances/) {
+        add_header Cache-Control "no-cache";
+        add_header X-Content-Type-Options "nosniff" always;
+        types { application/json json; }
+        default_type application/json;
+    }
+
+    location = /index.html {
+        add_header Cache-Control "no-cache";
+        add_header Content-Security-Policy "default-src 'self'; img-src 'self' data: blob: https://covers.openlibrary.org https://archive.org https://*.archive.org; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'" always;
+        add_header Referrer-Policy "no-referrer" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Permissions-Policy "camera=(self), microphone=(), geolocation=()" always;
+    }
+}

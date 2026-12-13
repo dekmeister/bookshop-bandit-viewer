@@ -1,0 +1,22 @@
+/* Design tokens: viewer design handover (option B, Thumb Dock). */
+:root {
+  --bg: #F4F6F8; --surface: #FFFFFF;
+  --ink: #101828; --ink-2: #344054; --muted: #475467; --icon-muted: #667085;
+  --line: #E4E7EC; --line-strong: #D0D5DD;
+  --accent: #1D4ED8; --accent-hover: #1E3A8A; --accent-tint: #EEF2FF; --focus-ring: #C7D2FE;
+  --owned: #0E7A55;
+  --missing: #B54708; --missing-ink: #93370D; --missing-tint: #FEF0E6; --warn-ink: #7A2E0E;
+  --dot-ok: #12B76A; --dot-warn: #DC6803;
+  --font: Figtree, system-ui, sans-serif;
+  --r-sm: 4px; --r-btn: 12px; --r-card: 16px; --r-full: 999px;
+  --tap: 44px;
+
+  --shadow-field: 0 4px 16px rgba(16, 24, 40, .08);
+  --shadow-scan: 0 4px 16px rgba(29, 78, 216, .25);
+  --shadow-cover: 0 8px 24px rgba(16, 24, 40, .16);
+
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --tabbar-h: calc(60px + var(--safe-bottom));
+  --dock-h: 78px;
+  --kb: 0px;
+}

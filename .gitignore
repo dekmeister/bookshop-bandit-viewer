@@ -1,0 +1,23 @@
+# Dependencies and generated files
+node_modules/
+dist/
+screenshots/
+review.html
+*.log
+
+# Local settings (copy .env.example)
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Real collections: the list and the catalogues stay out of the repository.
+# The made-up ones in dev-data/ are committed.
+/local-data/
+/instances.json
+/instances/
+/public/instances.json
+/public/instances/
+
+# Real server config (deploy/nginx.conf.example is committed)
+/deploy/*.conf

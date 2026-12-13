@@ -1,0 +1,888 @@
+{
+ "schema_version": "1.0.0",
+ "instance": {
+  "id": "16e5c4c9-6a52-7d34-8a73-07ff00a9258f",
+  "slug": "home",
+  "display_name": "Home",
+  "built_at": "2026-12-13T06:00:00Z",
+  "schema_version": "1.0.0",
+  "generator_version": "0.1.0",
+  "normaliser_version": "1.0.0"
+ },
+ "counts": {
+  "works": 15,
+  "editions": 15
+ },
+ "works": [
+  {
+   "id": "996fe4b9-a46b-7a6f-8be4-553b81e01461",
+   "title": "Jonathan Strange & Mr Norrell",
+   "subtitle": null,
+   "first_published_year": 2004,
+   "language": "eng",
+   "ol_work_key": "OL5730179W",
+   "wikidata_qid": null,
+   "series": null,
+   "series_index": null,
+   "tags": {
+    "genre": [
+     "Fantasy"
+    ]
+   },
+   "authors": [
+    {
+     "id": "51d752c0-8c51-78af-8b35-62eff5a0e719",
+     "name": "Susanna Clarke",
+     "sort_name": "Clarke, Susanna",
+     "ol_author_key": null,
+     "wikidata_qid": null,
+     "role": "author",
+     "position": 0,
+     "match_key": "susanna clarke"
+    }
+   ],
+   "editions": [
+    {
+     "id": "8b651703-a9bd-7827-8240-f9869cc9379d",
+     "isbn13": "9780747579885",
+     "isbn10": "0747579881",
+     "year": 2004,
+     "format": "Hardcover",
+     "pages": null,
+     "language": "eng",
+     "cover_url": null,
+     "copy_count": 1,
+     "publishers": [
+      {
+       "id": "cc7a8fa6-6389-751d-8862-44ffa2854a69",
+       "name": "Bloomsbury",
+       "wikidata_qid": null,
+       "role": "publisher",
+       "match_key": "bloomsbury"
+      }
+     ]
+    }
+   ],
+   "match_keys": {
+    "isbn13": [
+     "9780747579885"
+    ],
+    "title_author": "jonathan strange mr norrell|susanna clarke"
+   }
+  },
+  {
+   "id": "798e87ae-69e8-76d0-8c4e-1d5c2c51ef82",
+   "title": "Piranesi",
+   "subtitle": null,
+   "first_published_year": 2020,
+   "language": "eng",
+   "ol_work_key": "OL20893680W",
+   "wikidata_qid": null,
+   "series": null,
+   "series_index": null,
+   "tags": {
+    "genre": [
+     "Fantasy"
+    ]
+   },
+   "authors": [
+    {
+     "id": "51d752c0-8c51-78af-8b35-62eff5a0e719",
+     "name": "Susanna Clarke",
+     "sort_name": "Clarke, Susanna",
+     "ol_author_key": null,
+     "wikidata_qid": null,
+     "role": "author",
+     "position": 0,
+     "match_key": "susanna clarke"
+    }
+   ],
+   "editions": [
+    {
+     "id": "95af45f2-99c7-7d99-8e8b-55581e2cb713",
+     "isbn13": "9781526622426",
+     "isbn10": "1526622424",
+     "year": 2020,
+     "format": "Hardcover",
+     "pages": null,
+     "language": "eng",
+     "cover_url": null,
+     "copy_count": 1,
+     "publishers": [
+      {
+       "id": "2a97b88d-bda1-717e-8704-309770367c4f",
+       "name": "Bloomsbury Publishing",
+       "wikidata_qid": null,
+       "role": "publisher",
+       "match_key": "bloomsbury publishing"
+      }
+     ]
+    }
+   ],
+   "match_keys": {
+    "isbn13": [
+     "9781526622426"
+    ],
+    "title_author": "piranesi|susanna clarke"
+   }
+  },
+  {
+   "id": "2f57ffd1-4e7d-7ef8-896c-a80d265c170c",
+   "title": "The Name of the Rose",
+   "subtitle": null,
+   "first_published_year": 1980,
+   "language": "eng",
+   "ol_work_key": null,
+   "wikidata_qid": null,
+   "series": null,
+   "series_index": null,
+   "tags": {
+    "genre": [
+     "Literary fiction"
+    ]
+   },
+   "authors": [
+    {
+     "id": "b23ae7fe-7c29-7a84-8360-35f0810c3a71",
+     "name": "Umberto Eco",
+     "sort_name": "Eco, Umberto",
+     "ol_author_key": null,
+     "wikidata_qid": null,
+     "role": "author",
+     "position": 0,
+     "match_key": "umberto eco"
+    }
+   ],
+   "editions": [
+    {
+     "id": "abfedd35-24e3-73aa-8407-ff9039fe1a2b",
+     "isbn13": "9780099466031",
+     "isbn10": "0099466031",
+     "year": 1980,
+     "format": "Paperback",
+     "pages": null,
+     "language": "eng",
+     "cover_url": null,
+     "copy_count": 1,
+     "publishers": [
+      {
+       "id": "ae0dd556-9015-7cb0-8207-de675b5a5eb1",
+       "name": "Vintage",
+       "wikidata_qid": null,
+       "role": "publisher",
+       "match_key": "vintage"
+      }
+     ]
+    }
+   ],
+   "match_keys": {
+    "isbn13": [
+     "9780099466031"
+    ],
+    "title_author": "name of the rose|umberto eco"
+   }
+  },
+  {
+   "id": "53880298-3429-784c-88a2-05615f7e45a3",
+   "title": "One Hundred Years of Solitude",
+   "subtitle": null,
+   "first_published_year": 1967,
+   "language": "eng",
+   "ol_work_key": null,
+   "wikidata_qid": null,
+   "series": null,
+   "series_index": null,
+   "tags": {
+    "genre": [
+     "Literary fiction"
+    ]
+   },
+   "authors": [
+    {
+     "id": "5ea8e380-26cb-717e-81a1-a3008c774ad7",
+     "name": "Gabriel García Márquez",
+     "sort_name": "García Márquez, Gabriel",
+     "ol_author_key": null,
+     "wikidata_qid": null,
+     "role": "author",
+     "position": 0,
+     "match_key": "gabriel garcia marquez"
+    }
+   ],
+   "editions": [
+    {
+     "id": "b31c8ffb-8ca7-70b6-830a-2d044fa90a6f",
+     "isbn13": "9780141184999",
+     "isbn10": "014118499X",
+     "year": 1967,
+     "format": "Paperback",
+     "pages": null,
+     "language": "eng",
+     "cover_url": null,
+     "copy_count": 1,
+     "publishers": [
+      {
+       "id": "70b4cb6f-ecf2-79b6-8b78-f8a3c4eb7af6",
+       "name": "Penguin Classics",
+       "wikidata_qid": null,
+       "role": "publisher",
+       "match_key": "penguin classics"
+      }
+     ]
+    }
+   ],
+   "match_keys": {
+    "isbn13": [
+     "9780141184999"
+    ],
+    "title_author": "one hundred years of solitude|gabriel garcia marquez"
+   }
+  },
+  {
+   "id": "3e91fbb8-a751-7661-8fb9-82e25e8b9edc",
+   "title": "Klara and the Sun",
+   "subtitle": null,
+   "first_published_year": 2021,
+   "language": "eng",
+   "ol_work_key": null,
+   "wikidata_qid": null,
+   "series": null,
+   "series_index": null,
+   "tags": {
+    "genre": [
+     "Literary fiction"
+    ]
+   },
+   "authors": [
+    {
+     "id": "ed1957b7-b532-7723-8f2d-8bc53f3757ff",
+     "name": "Kazuo Ishiguro",
+     "sort_name": "Ishiguro, Kazuo",
+     "ol_author_key": null,
+     "wikidata_qid": null,
+     "role": "author",
+     "position": 0,
+     "match_key": "kazuo ishiguro"
+    }
+   ],
+   "editions": [
+    {
+     "id": "8c67a84f-ea21-7124-8873-1f6d2ca26559",
+     "isbn13": "9780571364879",
+     "isbn10": "057136487X",
+     "year": 2021,
+     "format": "Hardcover",
+     "pages": null,
+     "language": "eng",
+     "cover_url": null,
+     "copy_count": 1,
+     "publishers": [
+      {
+       "id": "a6e9d554-cfb6-7938-8626-576b5911c8cd",
+       "name": "Faber & Faber",
+       "wikidata_qid": null,
+       "role": "publisher",
+       "match_key": "faber faber"
+      }
+     ]
+    }
+   ],
+   "match_keys": {
+    "isbn13": [
+     "9780571364879"
+    ],
+    "title_author": "klara and the sun|kazuo ishiguro"
+   }
+  },
+  {
+   "id": "16252d30-507a-70bd-80d3-f77196310afa",
+   "title": "The Remains of the Day",
+   "subtitle": null,
+   "first_published_year": 1989,
+   "language": "eng",
+   "ol_work_key": null,
+   "wikidata_qid": null,
+   "series": null,
+   "series_index": null,
+   "tags": {
+    "genre": [
+     "Literary fiction"
+    ]
+   },
+   "authors": [
+    {
+     "id": "ed1957b7-b532-7723-8f2d-8bc53f3757ff",
+     "name": "Kazuo Ishiguro",
+     "sort_name": "Ishiguro, Kazuo",
+     "ol_author_key": null,
+     "wikidata_qid": null,
+     "role": "author",
+     "position": 0,
+     "match_key": "kazuo ishiguro"
+    }
+   ],
+   "editions": [
+    {
+     "id": "651f1027-1b30-751a-8eb6-4fcc60bd81a9",
+     "isbn13": "9780571258246",
+     "isbn10": "0571258247",
+     "year": 1989,
+     "format": "Paperback",
+     "pages": null,
+     "language": "eng",
+     "cover_url": null,
+     "copy_count": 1,
+     "publishers": [
+      {
+       "id": "a6e9d554-cfb6-7938-8626-576b5911c8cd",
+       "name": "Faber & Faber",
+       "wikidata_qid": null,
+       "role": "publisher",
+       "match_key": "faber faber"
+      }
+     ]
+    }
+   ],
+   "match_keys": {
+    "isbn13": [
+     "9780571258246"
+    ],
+    "title_author": "remains of the day|kazuo ishiguro"
+   }
+  },
+  {
+   "id": "dcdf0a6b-f912-735e-8a71-51e546877693",
+   "title": "The Dispossessed",
+   "subtitle": null,
+   "first_published_year": 1974,
+   "language": "eng",
+   "ol_work_key": null,
+   "wikidata_qid": null,
+   "series": null,
+   "series_index": null,
+   "tags": {
+    "genre": [
+     "Science fiction"
+    ]
+   },
+   "authors": [
+    {
+     "id": "3dadd58f-3ee0-7dd0-8bf4-f4f6da1f38aa",
+     "name": "Ursula K. Le Guin",
+     "sort_name": "Le Guin, Ursula K.",
+     "ol_author_key": null,
+     "wikidata_qid": null,
+     "role": "author",
+     "position": 0,
+     "match_key": "ursula k le guin"
+    }
+   ],
+   "editions": [
+    {
+     "id": "d02ee06a-8f30-78ee-887e-400aaef9956c",
+     "isbn13": "9781473228245",
+     "isbn10": "1473228247",
+     "year": 1974,
+     "format": "Paperback",
+     "pages": null,
+     "language": "eng",
+     "cover_url": null,
+     "copy_count": 1,
+     "publishers": [
+      {
+       "id": "4ccb04d2-cd07-7058-8182-5cda706f0ce0",
+       "name": "Gollancz",
+       "wikidata_qid": null,
+       "role": "publisher",
+       "match_key": "gollancz"
+      }
+     ]
+    }
+   ],
+   "match_keys": {
+    "isbn13": [
+     "9781473228245"
+    ],
+    "title_author": "dispossessed|ursula k le guin"
+   }
+  },
+  {
+   "id": "b09e5bce-1cf3-7fd7-8775-8156af726fea",
+   "title": "The Left Hand of Darkness",
+   "subtitle": null,
+   "first_published_year": 1969,
+   "language": "eng",
+   "ol_work_key": null,
+   "wikidata_qid": null,
+   "series": null,
+   "series_index": null,
+   "tags": {
+    "genre": [
+     "Science fiction"
+    ]
+   },
+   "authors": [
+    {
+     "id": "3dadd58f-3ee0-7dd0-8bf4-f4f6da1f38aa",
+     "name": "Ursula K. Le Guin",
+     "sort_name": "Le Guin, Ursula K.",
+     "ol_author_key": null,
+     "wikidata_qid": null,
+     "role": "author",
+     "position": 0,
+     "match_key": "ursula k le guin"
+    }
+   ],
+   "editions": [
+    {
+     "id": "352fdad7-a2f9-7c73-8ed2-9115637ff58f",
+     "isbn13": "9780441478125",
+     "isbn10": "0441478123",
+     "year": 1969,
+     "format": "Paperback",
+     "pages": null,
+     "language": "eng",
+     "cover_url": null,
+     "copy_count": 1,
+     "publishers": [
+      {
+       "id": "3ae98636-b091-713a-8256-2cface53f573",
+       "name": "Ace Books",
+       "wikidata_qid": null,
+       "role": "publisher",
+       "match_key": "ace books"
+      }
+     ]
+    }
+   ],
+   "match_keys": {
+    "isbn13": [
+     "9780441478125"
+    ],
+    "title_author": "left hand of darkness|ursula k le guin"
+   }
+  },
+  {
+   "id": "39cece3e-b83b-7313-8dd3-28bd4517a65d",
+   "title": "A Wizard of Earthsea",
+   "subtitle": null,
+   "first_published_year": 1968,
+   "language": "eng",
+   "ol_work_key": null,
+   "wikidata_qid": null,
+   "series": {
+    "id": "ff4b916f-d490-7f93-8962-aad6cedf2540",
+    "name": "Earthsea Cycle",
+    "ol_series_key": null
+   },
+   "series_index": "1",
+   "tags": {
+    "genre": [
+     "Fantasy"
+    ]
+   },
+   "authors": [
+    {
+     "id": "3dadd58f-3ee0-7dd0-8bf4-f4f6da1f38aa",
+     "name": "Ursula K. Le Guin",
+     "sort_name": "Le Guin, Ursula K.",
+     "ol_author_key": null,
+     "wikidata_qid": null,
+     "role": "author",
+     "position": 0,
+     "match_key": "ursula k le guin"
+    }
+   ],
+   "editions": [
+    {
+     "id": "ae219ee0-2939-785a-832e-aae5076294f0",
+     "isbn13": "9780141354910",
+     "isbn10": "0141354917",
+     "year": 1968,
+     "format": "Paperback",
+     "pages": null,
+     "language": "eng",
+     "cover_url": null,
+     "copy_count": 1,
+     "publishers": [
+      {
+       "id": "5091d519-769b-7dca-8ea8-b141d4d58028",
+       "name": "Puffin",
+       "wikidata_qid": null,
+       "role": "publisher",
+       "match_key": "puffin"
+      }
+     ]
+    }
+   ],
+   "match_keys": {
+    "isbn13": [
+     "9780141354910"
+    ],
+    "title_author": "wizard of earthsea|ursula k le guin"
+   }
+  },
+  {
+   "id": "233952f5-1f72-7365-8d1b-144438b70147",
+   "title": "The Farthest Shore",
+   "subtitle": null,
+   "first_published_year": 1972,
+   "language": "eng",
+   "ol_work_key": null,
+   "wikidata_qid": null,
+   "series": {
+    "id": "ff4b916f-d490-7f93-8962-aad6cedf2540",
+    "name": "Earthsea Cycle",
+    "ol_series_key": null
+   },
+   "series_index": "3",
+   "tags": {
+    "genre": [
+     "Fantasy"
+    ]
+   },
+   "authors": [
+    {
+     "id": "3dadd58f-3ee0-7dd0-8bf4-f4f6da1f38aa",
+     "name": "Ursula K. Le Guin",
+     "sort_name": "Le Guin, Ursula K.",
+     "ol_author_key": null,
+     "wikidata_qid": null,
+     "role": "author",
+     "position": 0,
+     "match_key": "ursula k le guin"
+    }
+   ],
+   "editions": [
+    {
+     "id": "aff38a1c-5b7e-7c23-86f8-3590121ea4db",
+     "isbn13": "9781481465816",
+     "isbn10": "1481465813",
+     "year": 1972,
+     "format": "Paperback",
+     "pages": null,
+     "language": "eng",
+     "cover_url": null,
+     "copy_count": 1,
+     "publishers": [
+      {
+       "id": "11ba6e43-42cb-73b1-8b28-897751038085",
+       "name": "Saga Press",
+       "wikidata_qid": null,
+       "role": "publisher",
+       "match_key": "saga press"
+      }
+     ]
+    }
+   ],
+   "match_keys": {
+    "isbn13": [
+     "9781481465816"
+    ],
+    "title_author": "farthest shore|ursula k le guin"
+   }
+  },
+  {
+   "id": "ba0674a0-2d41-7244-8615-6a24ed398a79",
+   "title": "All Systems Red",
+   "subtitle": null,
+   "first_published_year": 2017,
+   "language": "eng",
+   "ol_work_key": null,
+   "wikidata_qid": null,
+   "series": {
+    "id": "3064ec50-4d58-7072-812b-bf251f0559f4",
+    "name": "The Murderbot Diaries",
+    "ol_series_key": null
+   },
+   "series_index": "1",
+   "tags": {
+    "genre": [
+     "Science fiction"
+    ]
+   },
+   "authors": [
+    {
+     "id": "a64a6dd0-5d59-7e58-8674-29fd6572e926",
+     "name": "Martha Wells",
+     "sort_name": "Wells, Martha",
+     "ol_author_key": null,
+     "wikidata_qid": null,
+     "role": "author",
+     "position": 0,
+     "match_key": "martha wells"
+    }
+   ],
+   "editions": [
+    {
+     "id": "c49c3c52-47ca-759e-8def-692543448e26",
+     "isbn13": "9780765397539",
+     "isbn10": "0765397536",
+     "year": 2017,
+     "format": "Paperback",
+     "pages": null,
+     "language": "eng",
+     "cover_url": null,
+     "copy_count": 1,
+     "publishers": [
+      {
+       "id": "839458ff-5a6d-7288-89c8-b7036b761822",
+       "name": "Tor.com Publishing",
+       "wikidata_qid": null,
+       "role": "publisher",
+       "match_key": "tor com publishing"
+      }
+     ]
+    }
+   ],
+   "match_keys": {
+    "isbn13": [
+     "9780765397539"
+    ],
+    "title_author": "all systems red|martha wells"
+   }
+  },
+  {
+   "id": "e0fde7f4-bb02-7464-856a-3878815b26c5",
+   "title": "Artificial Condition",
+   "subtitle": null,
+   "first_published_year": 2018,
+   "language": "eng",
+   "ol_work_key": null,
+   "wikidata_qid": null,
+   "series": {
+    "id": "3064ec50-4d58-7072-812b-bf251f0559f4",
+    "name": "The Murderbot Diaries",
+    "ol_series_key": null
+   },
+   "series_index": "2",
+   "tags": {
+    "genre": [
+     "Science fiction"
+    ]
+   },
+   "authors": [
+    {
+     "id": "a64a6dd0-5d59-7e58-8674-29fd6572e926",
+     "name": "Martha Wells",
+     "sort_name": "Wells, Martha",
+     "ol_author_key": null,
+     "wikidata_qid": null,
+     "role": "author",
+     "position": 0,
+     "match_key": "martha wells"
+    }
+   ],
+   "editions": [
+    {
+     "id": "62cb6200-bfcd-7c1e-8517-d0af3fc7bffb",
+     "isbn13": "9781250186928",
+     "isbn10": "1250186927",
+     "year": 2018,
+     "format": "Paperback",
+     "pages": null,
+     "language": "eng",
+     "cover_url": null,
+     "copy_count": 1,
+     "publishers": [
+      {
+       "id": "839458ff-5a6d-7288-89c8-b7036b761822",
+       "name": "Tor.com Publishing",
+       "wikidata_qid": null,
+       "role": "publisher",
+       "match_key": "tor com publishing"
+      }
+     ]
+    }
+   ],
+   "match_keys": {
+    "isbn13": [
+     "9781250186928"
+    ],
+    "title_author": "artificial condition|martha wells"
+   }
+  },
+  {
+   "id": "c3659365-f855-734f-8221-b41b5f87903e",
+   "title": "Exit Strategy",
+   "subtitle": null,
+   "first_published_year": 2018,
+   "language": "eng",
+   "ol_work_key": null,
+   "wikidata_qid": null,
+   "series": {
+    "id": "3064ec50-4d58-7072-812b-bf251f0559f4",
+    "name": "The Murderbot Diaries",
+    "ol_series_key": null
+   },
+   "series_index": "4",
+   "tags": {
+    "genre": [
+     "Science fiction"
+    ]
+   },
+   "authors": [
+    {
+     "id": "a64a6dd0-5d59-7e58-8674-29fd6572e926",
+     "name": "Martha Wells",
+     "sort_name": "Wells, Martha",
+     "ol_author_key": null,
+     "wikidata_qid": null,
+     "role": "author",
+     "position": 0,
+     "match_key": "martha wells"
+    }
+   ],
+   "editions": [
+    {
+     "id": "b560a1df-0b89-7679-88fe-d898b8a7937d",
+     "isbn13": "9781250185464",
+     "isbn10": "1250185467",
+     "year": 2018,
+     "format": "Paperback",
+     "pages": null,
+     "language": "eng",
+     "cover_url": null,
+     "copy_count": 1,
+     "publishers": [
+      {
+       "id": "839458ff-5a6d-7288-89c8-b7036b761822",
+       "name": "Tor.com Publishing",
+       "wikidata_qid": null,
+       "role": "publisher",
+       "match_key": "tor com publishing"
+      }
+     ]
+    }
+   ],
+   "match_keys": {
+    "isbn13": [
+     "9781250185464"
+    ],
+    "title_author": "exit strategy|martha wells"
+   }
+  },
+  {
+   "id": "4a38e350-63b6-7827-8dd5-53b9a97b8df5",
+   "title": "Station Eleven",
+   "subtitle": null,
+   "first_published_year": 2014,
+   "language": "eng",
+   "ol_work_key": null,
+   "wikidata_qid": null,
+   "series": null,
+   "series_index": null,
+   "tags": {
+    "genre": [
+     "Literary fiction"
+    ]
+   },
+   "authors": [
+    {
+     "id": "81c0b9d8-94a8-72c2-87cb-45f77f3e1e78",
+     "name": "Emily St. John Mandel",
+     "sort_name": "Mandel, Emily St. John",
+     "ol_author_key": null,
+     "wikidata_qid": null,
+     "role": "author",
+     "position": 0,
+     "match_key": "emily st john mandel"
+    }
+   ],
+   "editions": [
+    {
+     "id": "47b4256f-3c65-7077-8364-329e1c055892",
+     "isbn13": "9781447268970",
+     "isbn10": "1447268970",
+     "year": 2014,
+     "format": "Paperback",
+     "pages": null,
+     "language": "eng",
+     "cover_url": null,
+     "copy_count": 1,
+     "publishers": [
+      {
+       "id": "ba2fc8d1-16b9-75fa-8ae9-b111483d3d31",
+       "name": "Picador",
+       "wikidata_qid": null,
+       "role": "publisher",
+       "match_key": "picador"
+      }
+     ]
+    }
+   ],
+   "match_keys": {
+    "isbn13": [
+     "9781447268970"
+    ],
+    "title_author": "station eleven|emily st john mandel"
+   }
+  },
+  {
+   "id": "95bd29f6-a584-74e1-83cf-3ab20799a07e",
+   "title": "Good Omens",
+   "subtitle": null,
+   "first_published_year": 1990,
+   "language": "eng",
+   "ol_work_key": null,
+   "wikidata_qid": null,
+   "series": null,
+   "series_index": null,
+   "tags": {
+    "genre": [
+     "Fantasy"
+    ]
+   },
+   "authors": [
+    {
+     "id": "0124baaa-dd9f-747c-838b-e163ba4e98c5",
+     "name": "Neil Gaiman",
+     "sort_name": "Gaiman, Neil",
+     "ol_author_key": null,
+     "wikidata_qid": null,
+     "role": "author",
+     "position": 0,
+     "match_key": "neil gaiman"
+    },
+    {
+     "id": "7d7615c0-ddd6-71d8-8655-94ea2c7f8f3c",
+     "name": "Terry Pratchett",
+     "sort_name": "Pratchett, Terry",
+     "ol_author_key": null,
+     "wikidata_qid": null,
+     "role": "author",
+     "position": 1,
+     "match_key": "terry pratchett"
+    }
+   ],
+   "editions": [
+    {
+     "id": "e0d3f4f2-0dde-714e-8412-6a5fb4803d3b",
+     "isbn13": "9780552171892",
+     "isbn10": "0552171891",
+     "year": 1990,
+     "format": "Paperback",
+     "pages": null,
+     "language": "eng",
+     "cover_url": null,
+     "copy_count": 1,
+     "publishers": [
+      {
+       "id": "2892bd6e-111f-7a2c-8409-b51f86e88fac",
+       "name": "Corgi",
+       "wikidata_qid": null,
+       "role": "publisher",
+       "match_key": "corgi"
+      }
+     ]
+    }
+   ],
+   "match_keys": {
+    "isbn13": [
+     "9780552171892"
+    ],
+    "title_author": "good omens|neil gaiman"
+   }
+  }
+ ]
+}

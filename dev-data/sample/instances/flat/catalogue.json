@@ -1,0 +1,411 @@
+{
+ "schema_version": "1.0.0",
+ "instance": {
+  "id": "9d5d2aac-1454-731e-82d8-0bd1313d3f85",
+  "slug": "flat",
+  "display_name": "Flat",
+  "built_at": "2026-11-02T09:00:00Z",
+  "schema_version": "1.0.0",
+  "generator_version": "0.1.0",
+  "normaliser_version": "1.0.0"
+ },
+ "counts": {
+  "works": 6,
+  "editions": 6
+ },
+ "works": [
+  {
+   "id": "7edfe367-6d5c-7b73-894c-8bfa9142f9dd",
+   "title": "Piranesi",
+   "subtitle": null,
+   "first_published_year": 2020,
+   "language": "eng",
+   "ol_work_key": "OL20893680W",
+   "wikidata_qid": null,
+   "series": null,
+   "series_index": null,
+   "tags": {
+    "genre": [
+     "Fantasy"
+    ]
+   },
+   "authors": [
+    {
+     "id": "098e7f2f-b48b-7ae6-87a5-c341de5d40cb",
+     "name": "Susanna Clarke",
+     "sort_name": "Clarke, Susanna",
+     "ol_author_key": null,
+     "wikidata_qid": null,
+     "role": "author",
+     "position": 0,
+     "match_key": "susanna clarke"
+    }
+   ],
+   "editions": [
+    {
+     "id": "b36c523f-0106-7f31-8c1b-338d6b88983b",
+     "isbn13": "9781526622433",
+     "isbn10": "1526622432",
+     "year": 2020,
+     "format": "Paperback",
+     "pages": null,
+     "language": "eng",
+     "cover_url": null,
+     "copy_count": 1,
+     "publishers": [
+      {
+       "id": "3bfc3c73-640f-7b9b-81f7-2bfcd4632b0c",
+       "name": "Bloomsbury",
+       "wikidata_qid": null,
+       "role": "publisher",
+       "match_key": "bloomsbury"
+      }
+     ]
+    }
+   ],
+   "match_keys": {
+    "isbn13": [
+     "9781526622433"
+    ],
+    "title_author": "piranesi|susanna clarke"
+   }
+  },
+  {
+   "id": "7f834f89-665d-796a-8aee-8519250f94b9",
+   "title": "Network Effect",
+   "subtitle": null,
+   "first_published_year": 2020,
+   "language": "eng",
+   "ol_work_key": null,
+   "wikidata_qid": null,
+   "series": {
+    "id": "3064ec50-4d58-7072-812b-bf251f0559f4",
+    "name": "The Murderbot Diaries",
+    "ol_series_key": null
+   },
+   "series_index": "5",
+   "tags": {
+    "genre": [
+     "Science fiction"
+    ]
+   },
+   "authors": [
+    {
+     "id": "c62471de-dbb6-7fcf-88a9-bf5d10046f98",
+     "name": "Martha Wells",
+     "sort_name": "Wells, Martha",
+     "ol_author_key": null,
+     "wikidata_qid": null,
+     "role": "author",
+     "position": 0,
+     "match_key": "martha wells"
+    }
+   ],
+   "editions": [
+    {
+     "id": "ccc54e22-3eb5-7ed4-8ac7-5c41b21a43e0",
+     "isbn13": "9781250229861",
+     "isbn10": "1250229863",
+     "year": 2020,
+     "format": "Hardcover",
+     "pages": null,
+     "language": "eng",
+     "cover_url": "https://covers.openlibrary.org/b/isbn/9781250229861-M.jpg",
+     "copy_count": 1,
+     "publishers": [
+      {
+       "id": "a2b82995-ec6f-7fff-8610-9f7b8903e385",
+       "name": "Tor.com Publishing",
+       "wikidata_qid": null,
+       "role": "publisher",
+       "match_key": "tor com publishing"
+      }
+     ]
+    }
+   ],
+   "match_keys": {
+    "isbn13": [
+     "9781250229861"
+    ],
+    "title_author": "network effect|martha wells"
+   }
+  },
+  {
+   "id": "37a2061d-a2d0-718a-8ade-7991fd223945",
+   "title": "Sea of Tranquility",
+   "subtitle": null,
+   "first_published_year": 2022,
+   "language": "eng",
+   "ol_work_key": null,
+   "wikidata_qid": null,
+   "series": null,
+   "series_index": null,
+   "tags": {
+    "genre": [
+     "Literary fiction"
+    ]
+   },
+   "authors": [
+    {
+     "id": "ff77aef8-52e4-7e7c-8222-68eea07d68e9",
+     "name": "Emily St. John Mandel",
+     "sort_name": "Mandel, Emily St. John",
+     "ol_author_key": null,
+     "wikidata_qid": null,
+     "role": "author",
+     "position": 0,
+     "match_key": "emily st john mandel"
+    }
+   ],
+   "editions": [
+    {
+     "id": "5614287c-38a2-7cfb-8f89-72e701e1b457",
+     "isbn13": "9781529083507",
+     "isbn10": "1529083508",
+     "year": 2022,
+     "format": "Hardcover",
+     "pages": null,
+     "language": "eng",
+     "cover_url": null,
+     "copy_count": 1,
+     "publishers": [
+      {
+       "id": "b910112c-aa00-783c-855c-03eee770a4aa",
+       "name": "Picador",
+       "wikidata_qid": null,
+       "role": "publisher",
+       "match_key": "picador"
+      }
+     ]
+    }
+   ],
+   "match_keys": {
+    "isbn13": [
+     "9781529083507"
+    ],
+    "title_author": "sea of tranquility|emily st john mandel"
+   }
+  },
+  {
+   "id": "1db76154-0af7-7673-8a80-a767d02c53f9",
+   "title": "Cloud Atlas",
+   "subtitle": null,
+   "first_published_year": 2004,
+   "language": "eng",
+   "ol_work_key": "OL15315838W",
+   "wikidata_qid": null,
+   "series": null,
+   "series_index": null,
+   "tags": {
+    "genre": [
+     "Literary fiction"
+    ]
+   },
+   "authors": [
+    {
+     "id": "e43687d0-4b19-76ec-8c11-6aba77c9e65d",
+     "name": "David Mitchell",
+     "sort_name": "Mitchell, David",
+     "ol_author_key": null,
+     "wikidata_qid": null,
+     "role": "author",
+     "position": 0,
+     "match_key": "david mitchell"
+    }
+   ],
+   "editions": [
+    {
+     "id": "df3898ea-57e6-7f86-8811-11bca06cfba3",
+     "isbn13": "9780340822784",
+     "isbn10": "0340822783",
+     "year": 2004,
+     "format": "Paperback",
+     "pages": null,
+     "language": "eng",
+     "cover_url": null,
+     "copy_count": 1,
+     "publishers": [
+      {
+       "id": "37f0a34c-67e8-771e-87f7-ecac9bde20cb",
+       "name": "Sceptre",
+       "wikidata_qid": null,
+       "role": "publisher",
+       "match_key": "sceptre"
+      }
+     ]
+    }
+   ],
+   "match_keys": {
+    "isbn13": [
+     "9780340822784"
+    ],
+    "title_author": "cloud atlas|david mitchell"
+   }
+  },
+  {
+   "id": "9e50c7a6-e9c5-7f28-88c0-beb14806dcae",
+   "title": "Annihilation",
+   "subtitle": null,
+   "first_published_year": 2014,
+   "language": "eng",
+   "ol_work_key": null,
+   "wikidata_qid": null,
+   "series": {
+    "id": "b2bcbf0d-f10d-79a4-8738-01cd6fffdad8",
+    "name": "Southern Reach",
+    "ol_series_key": null
+   },
+   "series_index": null,
+   "tags": {
+    "genre": [
+     "Science fiction"
+    ]
+   },
+   "authors": [
+    {
+     "id": "9f6387a6-ad40-7fb7-8772-733f817765c0",
+     "name": "Jeff VanderMeer",
+     "sort_name": "VanderMeer, Jeff",
+     "ol_author_key": null,
+     "wikidata_qid": null,
+     "role": "author",
+     "position": 0,
+     "match_key": "jeff vandermeer"
+    }
+   ],
+   "editions": [
+    {
+     "id": "c9c4c33a-0dcf-7865-8466-74be8b684d87",
+     "isbn13": "9780008139100",
+     "isbn10": "0008139105",
+     "year": 2014,
+     "format": "Paperback",
+     "pages": null,
+     "language": "eng",
+     "cover_url": null,
+     "copy_count": 1,
+     "publishers": [
+      {
+       "id": "96abc57d-464a-72e2-8fb5-43aace43b65c",
+       "name": "Fourth Estate",
+       "wikidata_qid": null,
+       "role": "publisher",
+       "match_key": "fourth estate"
+      }
+     ]
+    }
+   ],
+   "match_keys": {
+    "isbn13": [
+     "9780008139100"
+    ],
+    "title_author": "annihilation|jeff vandermeer"
+   }
+  },
+  {
+   "id": "c64d60b2-e1e3-7ad8-87f8-19c869f4d99f",
+   "title": "Authority",
+   "subtitle": null,
+   "first_published_year": 2014,
+   "language": "eng",
+   "ol_work_key": null,
+   "wikidata_qid": null,
+   "series": {
+    "id": "b2bcbf0d-f10d-79a4-8738-01cd6fffdad8",
+    "name": "Southern Reach",
+    "ol_series_key": null
+   },
+   "series_index": null,
+   "tags": {
+    "genre": [
+     "Science fiction"
+    ]
+   },
+   "authors": [
+    {
+     "id": "9f6387a6-ad40-7fb7-8772-733f817765c0",
+     "name": "Jeff VanderMeer",
+     "sort_name": "VanderMeer, Jeff",
+     "ol_author_key": null,
+     "wikidata_qid": null,
+     "role": "author",
+     "position": 0,
+     "match_key": "jeff vandermeer"
+    }
+   ],
+   "editions": [
+    {
+     "id": "c826aa8b-ffb5-7589-80f3-1cd4e71352ce",
+     "isbn13": "9780008139117",
+     "isbn10": "0008139113",
+     "year": 2014,
+     "format": "Paperback",
+     "pages": null,
+     "language": "eng",
+     "cover_url": null,
+     "copy_count": 1,
+     "publishers": [
+      {
+       "id": "96abc57d-464a-72e2-8fb5-43aace43b65c",
+       "name": "Fourth Estate",
+       "wikidata_qid": null,
+       "role": "publisher",
+       "match_key": "fourth estate"
+      }
+     ]
+    }
+   ],
+   "match_keys": {
+    "isbn13": [
+     "9780008139117"
+    ],
+    "title_author": "authority|jeff vandermeer"
+   }
+  }
+ ],
+ "series": [
+  {
+   "id": "8392ec91-0742-720a-8ccf-bcc8c54e09b8",
+   "name": "The Murderbot Diaries",
+   "match_key": "murderbot diaries",
+   "ol_series_key": null,
+   "entries": [
+    {
+     "index": "1",
+     "title": "All Systems Red",
+     "year": 2017
+    },
+    {
+     "index": "2",
+     "title": "Artificial Condition",
+     "year": 2018
+    },
+    {
+     "index": "3",
+     "title": "Rogue Protocol",
+     "year": 2018
+    },
+    {
+     "index": "4",
+     "title": "Exit Strategy",
+     "year": 2018
+    },
+    {
+     "index": "5",
+     "title": "Network Effect",
+     "year": 2020
+    },
+    {
+     "index": "6",
+     "title": "Fugitive Telemetry",
+     "year": 2021
+    },
+    {
+     "index": "7",
+     "title": "System Collapse",
+     "year": 2023
+    }
+   ]
+  }
+ ]
+}
