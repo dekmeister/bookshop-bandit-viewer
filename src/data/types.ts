@@ -73,8 +73,8 @@ export interface RawWork {
 }
 
 /**
- * Proposed optional top-level `series` array (design handover, "Schema
- * dependency"). Not in schema 1.0; when present it lets the series view run at
+ * Proposed optional top-level `series` array (see README, "How it works").
+ * Not in schema 1.0; when present it lets the series view run at
  * the "full" level.
  */
 export interface PublishedSeries {

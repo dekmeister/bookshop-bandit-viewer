@@ -1,4 +1,4 @@
-/* Design tokens: viewer design handover (option B, Thumb Dock). */
+/* Design tokens. Roles and usage: docs/design.md. */
 :root {
   --bg: #F4F6F8; --surface: #FFFFFF;
   --ink: #101828; --ink-2: #344054; --muted: #475467; --icon-muted: #667085;
