@@ -69,12 +69,29 @@ directory holds:
 
 ```
 index.html, assets/, favicon.svg   the viewer, from a release
+site.json                          optional: the site's name and purpose
 instances.json                     one line per collection: {"slug": "...", "url": "instances/<slug>/catalogue.json"}
 instances/<slug>/                  each bookshop-bandit instance publishes here
 ```
 
 `url` is resolved against `instances.json`, so relative paths work wherever the
 site is, including a subfolder.
+
+### Naming the site
+
+A release is already built, so the name is set on the host. Create `site.json`
+in the site directory (see [deploy/site.json.example](deploy/site.json.example)):
+
+```json
+{"name": "Our bookshelf", "purpose": "The books we own, so you don't buy one twice."}
+```
+
+`name` is the tab title and the heading on a phone's search screen; `purpose` is
+the first sentence of About. Either can be left out. A file that is missing or
+isn't valid JSON leaves the defaults.
+
+`update-viewer.sh` leaves `site.json` alone. Copies of the script from before
+`site.json` existed delete it, so fetch the current one first.
 
 ### Releasing the viewer
 
@@ -101,7 +118,7 @@ sh update-viewer.sh <site-directory>            # latest release
 sh update-viewer.sh <site-directory> v0.1.0     # a given one, e.g. to roll back
 ```
 
-It leaves `instances.json` and `instances/` alone. The release includes
+It leaves `site.json`, `instances.json` and `instances/` alone. The release includes
 [deploy/htaccess](deploy/htaccess) as `.htaccess` for Apache hosts; for nginx,
 see [deploy/nginx.conf.example](deploy/nginx.conf.example).
 
@@ -123,7 +140,8 @@ public URL and in the catalogue file.
 
 ### Build settings
 
-Build-time settings come from the shell or a `.env` file (copy `.env.example`):
+Build-time settings come from the shell or a `.env` file (copy `.env.example`).
+The name and purpose here are defaults that `site.json` overrides:
 
 | Variable | Default |
 | --- | --- |

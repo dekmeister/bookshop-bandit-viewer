@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { buildCatalogue, formatLabel } from '../src/data/catalogue';
 import { loadAll, parseInstances, isPartial, loadedCount } from '../src/data/load';
 import { answerText, search } from '../src/data/search';
+import { loadSite, parseSiteSettings } from '../src/data/site';
 import { seriesCard } from '../src/data/series';
 import { asIsbn13, editDistance, fold, isBooklandEan } from '../src/data/text';
 import type { Artefact } from '../src/data/types';
@@ -276,5 +277,34 @@ describe('covers', () => {
     expect(coverFailed(src)).toBe(false);
     markCoverFailed(src);
     expect(coverFailed(src)).toBe(true);
+  });
+});
+
+describe('site settings (VN-09)', () => {
+  const defaults = { name: 'Our bookshelf', purpose: 'Default purpose.' };
+  const load = (res: Response) => loadSite(defaults, { base: 'https://example.org/books/', fetchImpl: async () => res });
+
+  it('takes the name and purpose, each optional', () => {
+    expect(parseSiteSettings({ name: 'Shelves', purpose: 'Ours.' }, defaults)).toEqual({ name: 'Shelves', purpose: 'Ours.' });
+    expect(parseSiteSettings({ name: ' Shelves ' }, defaults)).toEqual({ name: 'Shelves', purpose: 'Default purpose.' });
+  });
+  it('ignores blank and non-string values, and anything but an object', () => {
+    for (const x of [{ name: '  ', purpose: 3 }, null, 'Shelves', []]) {
+      expect(parseSiteSettings(x, defaults)).toEqual(defaults);
+    }
+  });
+  it('reads site.json beside the page, and falls back if it is missing or broken', async () => {
+    let asked = '';
+    const got = await loadSite(defaults, {
+      base: 'https://example.org/books/#/about',
+      fetchImpl: async (url) => {
+        asked = String(url);
+        return new Response('{"name": "Shelves"}');
+      },
+    });
+    expect(asked).toBe('https://example.org/books/site.json');
+    expect(got.name).toBe('Shelves');
+    expect(await load(new Response('not found', { status: 404 }))).toEqual(defaults);
+    expect(await load(new Response('{name:'))).toEqual(defaults);
   });
 });

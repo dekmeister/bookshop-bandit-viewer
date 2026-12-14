@@ -4,7 +4,7 @@ import { STALE_DAYS } from '../data/merge';
 import { numberWord, shortDate } from '../lib/format';
 import { href } from '../lib/router';
 import { useApp } from '../state';
-import { COVERS, ISBN_LOOKUP, SITE_PURPOSE } from '../config';
+import { COVERS, ISBN_LOOKUP } from '../config';
 
 const REPO_VIEWER = 'https://github.com/dekmeister/bookshop-bandit-viewer';
 const OPEN_LIBRARY = 'https://openlibrary.org';
@@ -22,7 +22,7 @@ function describe(s: SourceStatus): { detail: string; state: string; warn: boole
 }
 
 export function About() {
-  const { load, loading, reload } = useApp();
+  const { site, load, loading, reload } = useApp();
   const sources = load?.sources ?? [];
   const n = sources.length;
   const anyFailed = !!load && (!!load.listError || sources.some((s) => s.state !== 'loaded'));
@@ -33,10 +33,12 @@ export function About() {
       <header class="topbar">
         <h1 class="page-title" tabIndex={-1}>About</h1>
       </header>
-      <p class="about-intro">
-        {SITE_PURPOSE}
-        {load && !load.listError ? ` ${combines} and is read-only.` : ' It is read-only.'}
-      </p>
+      {site && (
+        <p class="about-intro">
+          {site.purpose}
+          {load && !load.listError ? ` ${combines} and is read-only.` : ' It is read-only.'}
+        </p>
+      )}
       <section class="about-section" aria-labelledby="collections-title">
         <h2 class="h2" id="collections-title">Collections</h2>
         {loading && !load ? (

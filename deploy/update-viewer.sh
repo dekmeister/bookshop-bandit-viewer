@@ -5,7 +5,7 @@
 #   ./update-viewer.sh /path/to/site            # latest release
 #   ./update-viewer.sh /path/to/site v0.1.0     # a given one, e.g. to roll back
 #
-# instances.json and instances/ in the site directory are left alone.
+# site.json, instances.json and instances/ in the site directory are left alone.
 set -eu
 
 [ $# -ge 1 ] || { echo "usage: $0 site-directory [release-tag]" >&2; exit 2; }
@@ -33,6 +33,6 @@ tar -xzf "$tmp/viewer.tar.gz" -C "$tmp/site"
 [ -f "$tmp/site/index.html" ] || { echo "release has no index.html" >&2; exit 1; }
 
 rsync -rc --delay-updates --delete-after --chmod=F644,D755 \
-	--exclude=/instances.json --exclude=/instances/ \
+	--exclude=/site.json --exclude=/instances.json --exclude=/instances/ \
 	"$tmp/site/" "$site/"
 echo "installed into $site"

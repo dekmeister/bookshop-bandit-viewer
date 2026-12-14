@@ -18,7 +18,8 @@ const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 
  *
  * The directory holds `instances.json` plus each artefact at either
  * `instances/<slug>/catalogue.json` (as published) or `<slug>.json` (as in
- * the bookshop-bandit fixture). Nothing here is copied into `dist/`.
+ * the bookshop-bandit fixture), and optionally `site.json`. Nothing here is
+ * copied into `dist/`.
  */
 // Image origins allowed by the CSP. Covers usually come from Open Library, whose
 // cover URLs redirect to archive.org, so both are needed.
@@ -36,11 +37,17 @@ const csp = (imgSrc: string, connectSrc: string) => [
 function devData(dataDir: string): Plugin {
   const serve: Connect.NextHandleFunction = (req, res, next) => {
     const path = decodeURIComponent(((req as { url?: string }).url ?? '').split('?')[0]);
-    if (path !== '/instances.json' && !path.startsWith('/instances/')) return next();
+    if (path !== '/instances.json' && path !== '/site.json' && !path.startsWith('/instances/')) return next();
     const candidates = [join(dataDir, normalize(path))];
     const m = path.match(/^\/instances\/([a-z0-9-]+)\/catalogue\.json$/);
     if (m) candidates.push(join(dataDir, `${m[1]}.json`));
     const file = candidates.find((f) => f.startsWith(dataDir) && existsSync(f) && statSync(f).isFile());
+    // site.json is optional: answer an empty one, not a 404 in the console.
+    if (!file && path === '/site.json') {
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.end('{}');
+      return;
+    }
     if (!file) {
       res.statusCode = 404;
       res.end('not found');

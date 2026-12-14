@@ -5,10 +5,11 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { loadAll, type LoadResult } from './data/load';
+import { loadSite, type SiteSettings } from './data/site';
 import { useKeyboardInset, useMedia } from './lib/hooks';
 import { href, replaceQuiet, useRoute, type Route } from './lib/router';
 import { AppContext, type AppState } from './state';
-import { SITE_NAME } from './config';
+import { SITE_NAME, SITE_PURPOSE } from './config';
 import { About } from './screens/About';
 import { AuthorPage, Browse } from './screens/Browse';
 import { Debug } from './screens/Debug';
@@ -52,6 +53,7 @@ export function App() {
   const wide = useMedia('(min-width: 900px)');
   const [load, setLoad] = useState<LoadResult | null>(null);
   const [loading, setLoading] = useState(true);
+  const [site, setSite] = useState<SiteSettings | null>(null);
   const [query, setQueryState] = useState(route.name === 'search' ? route.q : '');
   const [scanHint, setScanHint] = useState(false);
   const first = useRef(true);
@@ -66,6 +68,8 @@ export function App() {
     }
   }, []);
   useEffect(() => void reload(), [reload]);
+  // Apart from the collections, so the name doesn't wait for them.
+  useEffect(() => void loadSite({ name: SITE_NAME, purpose: SITE_PURPOSE }).then(setSite), []);
 
   const setQuery = useCallback((q: string) => {
     setQueryState(q);
@@ -87,9 +91,11 @@ export function App() {
   // Title, scroll and focus on navigation.
   const routeKey = JSON.stringify(route);
   useEffect(() => {
+    // Until the name is known, the tab keeps the one built into index.html.
+    if (!site) return;
     const t = titleFor(route, load);
-    document.title = t ? `${t} · ${SITE_NAME}` : SITE_NAME;
-  }, [routeKey, load]);
+    document.title = t ? `${t} · ${site.name}` : site.name;
+  }, [routeKey, load, site]);
   useEffect(() => {
     if (first.current) {
       first.current = false;
@@ -113,8 +119,8 @@ export function App() {
   }, [routeKey]);
 
   const state: AppState = useMemo(
-    () => ({ load, loading, reload, query, setQuery, scanHint, setScanHint, wide }),
-    [load, loading, reload, query, setQuery, scanHint, wide],
+    () => ({ site, load, loading, reload, query, setQuery, scanHint, setScanHint, wide }),
+    [site, load, loading, reload, query, setQuery, scanHint, wide],
   );
 
   const autoFocus = route.name === 'search' && (first.current || scanHint);

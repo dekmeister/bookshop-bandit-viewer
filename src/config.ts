@@ -4,6 +4,8 @@ import { lookupEnabled } from './lib/flags';
 /**
  * Site settings, fixed at build time. Override with environment variables:
  *   VITE_SITE_NAME="Our bookshelf" VITE_SITE_PURPOSE="..." npm run build
+ * The name and purpose are only defaults: a `site.json` in the site folder
+ * replaces them (src/data/site.ts).
  */
 export const SITE_NAME: string = import.meta.env.VITE_SITE_NAME || 'Our bookshelf';
 

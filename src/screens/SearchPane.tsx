@@ -4,7 +4,7 @@ import { isPartial, loadedCount } from '../data/load';
 import { answerText, search } from '../data/search';
 import { href } from '../lib/router';
 import { useApp } from '../state';
-import { ISBN_LOOKUP, SITE_NAME } from '../config';
+import { ISBN_LOOKUP } from '../config';
 import { AnswerBanner, LiveAnswer } from '../ui/AnswerBanner';
 import { IsbnSuggestions, useIsbnVerdict } from '../ui/IsbnSuggestions';
 import { PartialNote, partialText } from '../ui/PartialNote';
@@ -13,7 +13,7 @@ import { SearchDock } from '../ui/SearchDock';
 import { StatusPill } from '../ui/StatusPill';
 
 export function SearchPane({ selectedId, autoFocus }: { selectedId?: string; autoFocus?: boolean }) {
-  const { load, loading, query, setQuery, wide, scanHint } = useApp();
+  const { site, load, loading, query, setQuery, wide, scanHint } = useApp();
   const answer = useMemo(() => (load ? search(load.catalogue, query) : null), [load, query]);
   const isbn = ISBN_LOOKUP && answer?.kind === 'missing' ? answer.isbn : null;
   const verdict = useIsbnVerdict(load?.catalogue ?? null, isbn);
@@ -28,7 +28,7 @@ export function SearchPane({ selectedId, autoFocus }: { selectedId?: string; aut
     <div class={wide ? 'results-pane' : 'search-wrap'}>
       <div class="search-screen" id="main">
         <header class="topbar">
-          {empty && !wide ? <span class="site-name">{SITE_NAME}</span> : <h1 class="page-title" tabIndex={-1}>Search</h1>}
+          {empty && !wide ? <span class="site-name">{site?.name}</span> : <h1 class="page-title" tabIndex={-1}>Search</h1>}
           <StatusPill loaded={loaded} total={total} loading={loading} />
         </header>
 

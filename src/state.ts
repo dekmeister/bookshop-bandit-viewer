@@ -1,8 +1,11 @@
 import { createContext } from 'preact';
 import { useContext } from 'preact/hooks';
 import type { LoadResult } from './data/load';
+import type { SiteSettings } from './data/site';
 
 export interface AppState {
+  /** Name and purpose; null until `site.json` has been read. */
+  site: SiteSettings | null;
   load: LoadResult | null;
   loading: boolean;
   reload: () => void;

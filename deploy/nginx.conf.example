@@ -1,6 +1,7 @@
 # Example nginx site for the viewer. Layout on the server:
 #
 #   /srv/www/                     contents of dist/ (index.html, assets/, favicon.svg)
+#   /srv/www/site.json            optional site name and purpose (site.json.example)
 #   /srv/www/instances.json       one line per collection, e.g.
 #                                 {"slug": "attic", "url": "/instances/attic/catalogue.json"}
 #   /srv/www/instances/<slug>/    where each bookshop-bandit instance publishes
@@ -28,8 +29,9 @@ server {
         add_header X-Content-Type-Options "nosniff" always;
     }
 
-    # Collections are replaced in place (rename, manifest last): always revalidate.
-    location ~ ^/(instances\.json|instances/) {
+    # Collections and site.json are replaced in place (rename, manifest last):
+    # always revalidate.
+    location ~ ^/(site\.json|instances\.json|instances/) {
         add_header Cache-Control "no-cache";
         add_header X-Content-Type-Options "nosniff" always;
         types { application/json json; }
