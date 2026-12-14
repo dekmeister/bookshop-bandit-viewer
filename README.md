@@ -63,7 +63,8 @@ node scripts/scan-check.mjs     # scan flow with a fake camera
 
 The viewer and the collections are published separately. The build is static
 files with no inline script or style, so it runs under
-`Content-Security-Policy: default-src 'self'` plus `img-src` for covers. A site
+`Content-Security-Policy: default-src 'self'` plus `img-src` for covers and
+`connect-src` for the ISBN lookup. A site
 directory holds:
 
 ```
@@ -129,6 +130,7 @@ Build-time settings come from the shell or a `.env` file (copy `.env.example`):
 | `VITE_SITE_NAME` | `Our bookshelf` |
 | `VITE_SITE_PURPOSE` | First sentence of About |
 | `VITE_COVERS` | `on`; `small` asks for smaller covers to save bandwidth; `off` shows placeholders and requests nothing from Open Library |
+| `VITE_ISBN_LOOKUP` | `on`; `off` never asks Open Library about an ISBN that isn't on the shelf |
 | `VIEWER_IMG_SRC` | `https://covers.openlibrary.org https://archive.org https://*.archive.org` (empty when `VITE_COVERS=off`) |
 
 ## How it works
@@ -145,12 +147,13 @@ Build-time settings come from the shell or a `.env` file (copy `.env.example`):
   `title` and `year`). Without one, it falls back to the numbers the books carry.
 - Routes are hash-based (`#/work/<id>`, `#/series/<key>`, `#/author/<key>`,
   `#/browse`, `#/about`, `#/scan`, `#/debug`), so any static host works.
-- The only requests to other sites are cover images, which each visitor's
-  browser loads from Open Library. Lookups, batching and API keys belong to
-  bookshop-bandit, which stores each cover by Open Library cover id: those URLs
-  are not rate-limited, unlike covers by ISBN. Covers load lazily, at Open
-  Library's medium size in lists and large on a book's page, and one that fails
-  is not asked for again in that visit. Build with `VITE_COVERS=small` for
-  Open Library's small size in lists and medium on a book's page, or
-  `VITE_COVERS=off` to request none. About credits Open Library, as it asks,
-  whenever covers are on.
+- The only requests to other sites go to Open Library: cover images, and one
+  lookup for an ISBN that no book on the shelf has, to get its title and author
+  and suggest similar books (the same Open Library work counts as another
+  edition). Batch lookups and API keys belong to bookshop-bandit, which stores
+  each cover by Open Library cover id: those URLs are not rate-limited, unlike
+  covers by ISBN. Covers load lazily, at Open Library's medium size in lists and
+  large on a book's page, and one that fails is not asked for again in that
+  visit. Build with `VITE_COVERS=small` for Open Library's small size in lists
+  and medium on a book's page, or `VITE_COVERS=off` to request none. About
+  credits Open Library, as it asks, whenever covers or the lookup are on.

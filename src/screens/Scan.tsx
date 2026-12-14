@@ -12,13 +12,16 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { isPartial, loadedCount } from '../data/load';
 import { answerText, search } from '../data/search';
+import { knownLookup } from '../data/lookup';
 import { isBooklandEan } from '../data/text';
+import { ISBN_LOOKUP } from '../config';
 import { usePrefersReducedMotion } from '../lib/hooks';
 import { href, navigate } from '../lib/router';
 import { useApp } from '../state';
 import { AnswerBanner } from '../ui/AnswerBanner';
 import { Cover } from '../ui/Cover';
 import { CloseIcon, ScanIcon } from '../ui/icons';
+import { IsbnSuggestions, useIsbnVerdict } from '../ui/IsbnSuggestions';
 import { PartialNote, partialText } from '../ui/PartialNote';
 import { metaLine } from '../ui/ResultRow';
 
@@ -176,6 +179,12 @@ export function Scan() {
     setStep('scanning');
   };
 
+  const answer = isbn && load ? search(load.catalogue, isbn) : null;
+  const verdict = useIsbnVerdict(
+    load?.catalogue ?? null,
+    ISBN_LOOKUP && answer?.kind === 'missing' ? answer.isbn : null,
+  );
+
   if (step === 'permission' || (step === 'starting' && !stream.current)) {
     return (
       <div class="scan">
@@ -189,8 +198,9 @@ export function Scan() {
             </div>
             <h1 class="page-title" tabIndex={-1}>Scan a barcode</h1>
             <p class="lede">
-              Point your camera at the barcode on the back of the book. Your browser will ask to use the camera. Nothing
-              is recorded or sent anywhere.
+              Point your camera at the barcode on the back of the book. Your browser will ask to use the camera. The
+              picture is never recorded or sent anywhere.
+              {ISBN_LOOKUP && ' If the book isn’t on the shelf, its ISBN is looked up at Open Library.'}
             </p>
           </div>
           <div class="scan-actions">
@@ -207,9 +217,11 @@ export function Scan() {
     );
   }
 
-  const answer = isbn && load ? search(load.catalogue, isbn) : null;
-  const text = answer ? answerText(answer) : null;
+  const text = verdict ?? (answer ? answerText(answer) : null);
   const work = answer?.kind === 'owned' ? answer.results[0] : null;
+  const tone = verdict?.tone ?? (work ? 'owned' : 'missing');
+  // The book to open: an exact match, or else another edition of it.
+  const toOpen = work ?? (verdict?.tone === 'owned' || verdict?.tone === 'maybe' ? verdict.listed[0] : null);
   const total = load?.sources.length ?? 0;
   const loaded = load ? loadedCount(load.sources) : 0;
 
@@ -249,8 +261,13 @@ export function Scan() {
             {!load || !text ? (
               <p class="checking" role="status">Checking the shelf…</p>
             ) : (
-              <AnswerBanner tone={work ? 'owned' : 'missing'} heading={text.heading} sub={text.sub}>
-                {!work && isPartial(load) && <PartialNote text={partialText(total - loaded, total)} />}
+              <AnswerBanner tone={tone} heading={text.heading} sub={text.sub}>
+                {tone !== 'owned' && isPartial(load) && <PartialNote text={partialText(total - loaded, total)} />}
+                {verdict?.state === 'failed' && (
+                  <button type="button" class="btn secondary small" onClick={verdict.retry}>
+                    Try again
+                  </button>
+                )}
               </AnswerBanner>
             )}
             {work && (
@@ -262,12 +279,13 @@ export function Scan() {
                 </div>
               </div>
             )}
+            {verdict && <IsbnSuggestions verdict={verdict} />}
             <div class="sheet-actions">
               <button type="button" class="btn secondary small" onClick={scanAnother}>
                 Scan another
               </button>
-              {work ? (
-                <a class="btn primary small" href={href.work(work.id)} onClick={stopAll}>
+              {toOpen ? (
+                <a class="btn primary small" href={href.work(toOpen.id)} onClick={stopAll}>
                   See the book
                 </a>
               ) : (
@@ -276,7 +294,9 @@ export function Scan() {
                   href={href.search()}
                   onClick={() => {
                     stopAll();
-                    setQuery('');
+                    // Start from the looked-up title, if there is one.
+                    const found = knownLookup(isbn);
+                    setQuery(found?.kind === 'found' ? found.book.title : '');
                   }}
                 >
                   Search by title

@@ -10,6 +10,7 @@ import { chromium } from 'playwright';
 import { existsSync, readdirSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
+import { stubLookup } from './stub-lookup.mjs';
 
 const BASE = process.env.BASE ?? 'http://localhost:4173/';
 const OUT = new URL('../screenshots/', import.meta.url).pathname;
@@ -34,6 +35,7 @@ async function run(name, { isbn, allow }) {
   });
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true });
   if (allow) await ctx.grantPermissions(['camera']);
+  await stubLookup(ctx);
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -51,6 +53,11 @@ async function run(name, { isbn, allow }) {
   } else {
     // already allowed: goes straight to the camera, then the sheet
     await page.waitForSelector('.sheet', { timeout: 10000 }).catch(() => fail(`${name}: no result sheet`));
+    if (name === 'B-Scan-Unknown') {
+      await page.waitForSelector('.sheet >> text=ISBN not recognised', { timeout: 5000 }).catch(() => fail(`${name}: no unknown answer`));
+    } else if (name !== 'B-Scan-Result') {
+      await page.waitForSelector('.sheet .suggestions cite', { timeout: 5000 }).catch(() => fail(`${name}: no lookup`));
+    }
     await page.waitForTimeout(400);
     await page.screenshot({ path: join(OUT, `${name}.png`) });
     const sheet = await page.textContent('.sheet');
@@ -67,5 +74,7 @@ async function run(name, { isbn, allow }) {
 
 await run('B-Scan-Result', { isbn: '9781250229861', allow: true });
 await run('B-Scan-Missing', { isbn: '9780141439518', allow: true });
+await run('B-Scan-Edition', { isbn: '9780143111597', allow: true });
+await run('B-Scan-Unknown', { isbn: '9780306406157', allow: true });
 await run('B-Scan-Refused', { isbn: '9781250229861', allow: false });
 console.log(process.exitCode ? 'scan check failed' : 'scan check ok');

@@ -4,7 +4,7 @@ import { STALE_DAYS } from '../data/merge';
 import { numberWord, shortDate } from '../lib/format';
 import { href } from '../lib/router';
 import { useApp } from '../state';
-import { COVERS, SITE_PURPOSE } from '../config';
+import { COVERS, ISBN_LOOKUP, SITE_PURPOSE } from '../config';
 
 const REPO_VIEWER = 'https://github.com/dekmeister/bookshop-bandit-viewer';
 const OPEN_LIBRARY = 'https://openlibrary.org';
@@ -74,12 +74,12 @@ export function About() {
         <h2 class="h2" id="privacy-title">Privacy</h2>
         <p class="body-2">
           No cookies, accounts or tracking.
-          {COVERS === 'off' ? (
-            ' Nothing loads from other sites.'
-          ) : (
+          {COVERS === 'off' && !ISBN_LOOKUP && ' Nothing loads from other sites.'}
+          {(COVERS !== 'off' || ISBN_LOOKUP) && (
             <>
-              {' '}Covers come from <a href={OPEN_LIBRARY} rel="noopener">Open Library</a>, which then sees your IP
-              address.
+              {COVERS !== 'off' ? ' Covers come from ' : ' Book details come from '}
+              <a href={OPEN_LIBRARY} rel="noopener">Open Library</a>, which then sees your IP address.
+              {ISBN_LOOKUP && ' If you search or scan an ISBN that isn’t on the shelf, the ISBN is sent there to find its title.'}
             </>
           )}
         </p>

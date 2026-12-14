@@ -6,6 +6,8 @@ import { answerText, search } from '../src/data/search';
 import { seriesCard } from '../src/data/series';
 import { asIsbn13, editDistance, fold, isBooklandEan } from '../src/data/text';
 import type { Artefact } from '../src/data/types';
+import { knownLookup, lookupIsbn, parseLookup } from '../src/data/lookup';
+import { findSimilar, isbnVerdict } from '../src/data/similar';
 import { coverFailed, coverMode, coverPixels, coverSrc, markCoverFailed } from '../src/lib/covers';
 
 const read = (p: string) => JSON.parse(readFileSync(new URL(`../dev-data/sample/${p}`, import.meta.url), 'utf8'));
@@ -105,6 +107,70 @@ describe('search', () => {
   it('counts books in the sub-line', () => {
     expect(answerText(search(cat, 'piranesi'))!.sub).toBe('1 book matches “piranesi”');
     expect(answerText(search(cat, 'le guin'))!.sub).toBe('4 books match “le guin”');
+  });
+});
+
+describe('ISBN suggestions', () => {
+  const similar = (title: string, authors: string[] = [], workKey: string | null = null) => {
+    const s = findSimilar(cat, { title, authors, workKey });
+    const names = (list: typeof s.editions) => list.map((w) => w.title);
+    return { editions: names(s.editions), likely: names(s.likely), titles: names(s.titles) };
+  };
+
+  it('knows another edition by its Open Library work, whatever the title says', () => {
+    expect(similar('Piranèse', [], 'OL20893680W').editions).toEqual(['Piranesi']);
+  });
+  it('calls a title and author match likely, ignoring a subtitle only one side has', () => {
+    expect(similar('The Dispossessed: An Ambiguous Utopia', ['Ursula K. Le Guin'], 'OL0W').likely).toEqual([
+      'The Dispossessed',
+    ]);
+  });
+  it('does not treat differing subtitles as the same book', () => {
+    const w = cat.works.find((x) => x.title === 'The Dispossessed')!;
+    const one = { ...cat, works: [{ ...w, subtitle: 'Volume One' }] };
+    const s = findSimilar(one, { title: 'The Dispossessed: Volume Two', authors: ['Le Guin'], workKey: null });
+    expect([s.likely.length, s.titles.length]).toEqual([0, 1]);
+  });
+  it('offers resembling titles without calling them editions', () => {
+    expect(similar('The Dispossessed', ['Someone Else'])).toEqual({
+      editions: [],
+      likely: [],
+      titles: ['The Dispossessed'],
+    });
+    expect(similar('A Wizard of the Earthsea Isles', ['Ursula K. Le Guin']).titles[0]).toBe('A Wizard of Earthsea');
+  });
+  it('suggests nothing for an unrelated book, even by an owned author', () => {
+    expect(similar('The Lathe of Heaven', ['Ursula K. Le Guin'])).toEqual({ editions: [], likely: [], titles: [] });
+  });
+
+  it('words the banner by what the lookup found', () => {
+    const found = (title: string, authors: string[], workKey: string | null = null) =>
+      isbnVerdict(cat, '9780143111597', { kind: 'found', book: { title, authors, workKey } });
+    expect(found('Piranesi', [], 'OL20893680W')).toMatchObject({ tone: 'owned', state: 'edition' });
+    expect(found('The Dispossessed', ['Ursula K. Le Guin'])).toMatchObject({ tone: 'maybe', state: 'likely' });
+    expect(found('Emma', ['Jane Austen'])).toMatchObject({ tone: 'missing', heading: 'Not in the collection yet' });
+    expect(isbnVerdict(cat, '9780143111597', null)).toMatchObject({ tone: 'unsure', state: 'checking' });
+    expect(isbnVerdict(cat, '9780143111597', { kind: 'unknown' }).heading).toBe('ISBN not recognised');
+    expect(isbnVerdict(cat, '9780143111597', { kind: 'failed' }).heading).toBe('Couldn’t check this ISBN');
+  });
+
+  const doc = { key: '/works/OL59800W', title: 'The Left Hand of Darkness', author_name: ['Ursula K. Le Guin'] };
+  const reply = (body: unknown, status = 200) =>
+    (async () => new Response(JSON.stringify(body), { status })) as typeof fetch;
+
+  it('reads an Open Library reply', () => {
+    expect(parseLookup({ docs: [doc] })).toEqual({
+      kind: 'found',
+      book: { workKey: 'OL59800W', title: doc.title, authors: doc.author_name },
+    });
+    expect(parseLookup({ docs: [] })).toEqual({ kind: 'unknown' });
+    expect(parseLookup({ error: 'no' })).toBeNull();
+  });
+  it('remembers answers but asks again after a failure', async () => {
+    expect((await lookupIsbn('9780143111597', reply({}, 503))).kind).toBe('failed');
+    expect(knownLookup('9780143111597')).toBeNull();
+    expect((await lookupIsbn('9780143111597', reply({ docs: [doc] }))).kind).toBe('found');
+    expect((await lookupIsbn('9780143111597', reply({}, 503))).kind).toBe('found');
   });
 });
 

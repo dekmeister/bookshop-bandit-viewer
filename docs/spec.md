@@ -54,7 +54,7 @@ experience, **Could** if worthwhile.
 | ID | Requirement | Priority | Verification |
 | --- | --- | --- | --- |
 | VW-01 | Search shall match titles, authors, series and ISBNs (10 or 13 digits) as the user types, with no submit step. | Must | Test |
-| VW-02 | An answer banner shall say plainly whether the book is owned. A typo-tolerant match counts as owned but says "Closest match". An ISBN is an exact lookup, never fuzzy. "Not found" shows only once the query has three or more characters; before that, a query with no match says there are no results yet. | Must | Test |
+| VW-02 | An answer banner shall say plainly whether the book is owned (for an ISBN that isn't on the shelf, see VW-14). A typo-tolerant match counts as owned but says "Closest match". An ISBN is an exact lookup, never fuzzy. "Not found" shows only once the query has three or more characters; before that, a query with no match says there are no results yet. | Must | Test |
 | VW-03 | Each book shall have a detail page showing its title, authors, year, editions and formats, cover or a generated placeholder, and series. Any source record id of the work shall open it. | Must | Screenshot check |
 | VW-04 | Browse shall list every book, grouped under headings for the current sort (letter, or decade by year). | Should | Screenshot check |
 | VW-05 | About shall state what the site is for and show each collection's status (loaded, out of date, didn't load) and its update date, naming collections only by number. | Must | Screenshot check |
@@ -66,6 +66,7 @@ experience, **Could** if worthwhile.
 | VW-11 | Each author shall have a page listing their books. | Could | Screenshot check |
 | VW-12 | The site shall offer a dark theme. | Could | Manual |
 | VW-13 | A technical details page, linked from About only, shall show each collection's load state and the merge report (skipped, rejected, stale, conflicts, fuzzy matches). | Could | Inspection |
+| VW-14 | When no book has a searched or scanned ISBN, the site shall look up its title and author at Open Library and word the banner by the result: another edition is on the shelf (same Open Library work); it may be (same title and author); not in the collection, listing any similar titles; ISBN not recognised (Open Library doesn't know it); or couldn't check (the lookup failed, with a retry). Until the lookup answers, the banner shall not say no. Built with `VITE_ISBN_LOOKUP=off`, nothing is looked up and the answer is the exact ISBN one. | Should | Test + screenshot check |
 
 ### Non-functional
 
@@ -75,8 +76,8 @@ experience, **Could** if worthwhile.
 | VN-02 | The answer shall update on every keystroke, with no noticeable delay on a mid-range phone for a few thousand books. | Must | Manual |
 | VN-03 | The merge shall match `bookshop_bandit_core.merge` exactly on bookshop-bandit's merge fixture. | Must | Test: parity with `expected-merge.json` |
 | VN-04 | The site shall meet WCAG 2.2 AA, stay usable at 200% text zoom, and announce answers through a live region at most every 500 ms. | Must | Screenshot check + manual |
-| VN-05 | The site shall set no cookies, use no analytics or accounts, and make no third-party requests except for cover images. | Must | Inspection |
-| VN-06 | The site shall run under `Content-Security-Policy: default-src 'self'`, plus `img-src` for cover hosts, with no inline script or style. | Must | Screenshot check (fails on CSP errors) |
+| VN-05 | The site shall set no cookies, use no analytics or accounts, and make no third-party requests except for cover images and the Open Library lookup of an ISBN that isn't on the shelf (VW-14). | Must | Inspection |
+| VN-06 | The site shall run under `Content-Security-Policy: default-src 'self'`, plus `img-src` for cover hosts and `connect-src` for the ISBN lookup, with no inline script or style. | Must | Screenshot check (fails on CSP errors) |
 | VN-07 | Layouts shall suit phones first and scale to tablets and desktops, keeping search within thumb reach. | Must | Screenshot check |
 | VN-08 | The main interface shall never use the words instance, artefact, source or merge, and shall never name a collection by place. | Must | Inspection |
 | VN-09 | The site name and purpose shall be set at build time, without code changes. | Should | Inspection |

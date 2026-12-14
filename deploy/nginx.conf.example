@@ -7,7 +7,8 @@
 #                                 (bookshop-bandit config.toml: target = "rsync:host:/srv/www/instances/<slug>/")
 #
 # The page also carries the CSP as a <meta> tag; the header adds what a meta
-# tag can't (frame-ancestors). Keep img-src in step with VIEWER_IMG_SRC.
+# tag can't (frame-ancestors). Keep img-src in step with VIEWER_IMG_SRC,
+# and drop openlibrary.org from connect-src if built with VITE_ISBN_LOOKUP=off.
 
 server {
     listen 443 ssl;
@@ -15,7 +16,7 @@ server {
     root /srv/www;
     index index.html;
 
-    add_header Content-Security-Policy "default-src 'self'; img-src 'self' data: blob: https://covers.openlibrary.org https://archive.org https://*.archive.org; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'" always;
+    add_header Content-Security-Policy "default-src 'self'; connect-src 'self' https://openlibrary.org; img-src 'self' data: blob: https://covers.openlibrary.org https://archive.org https://*.archive.org; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'" always;
     add_header Referrer-Policy "no-referrer" always;
     add_header X-Content-Type-Options "nosniff" always;
     add_header Permissions-Policy "camera=(self), microphone=(), geolocation=()" always;
@@ -37,7 +38,7 @@ server {
 
     location = /index.html {
         add_header Cache-Control "no-cache";
-        add_header Content-Security-Policy "default-src 'self'; img-src 'self' data: blob: https://covers.openlibrary.org https://archive.org https://*.archive.org; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'" always;
+        add_header Content-Security-Policy "default-src 'self'; connect-src 'self' https://openlibrary.org; img-src 'self' data: blob: https://covers.openlibrary.org https://archive.org https://*.archive.org; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'" always;
         add_header Referrer-Policy "no-referrer" always;
         add_header X-Content-Type-Options "nosniff" always;
         add_header Permissions-Policy "camera=(self), microphone=(), geolocation=()" always;

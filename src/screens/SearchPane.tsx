@@ -4,8 +4,9 @@ import { isPartial, loadedCount } from '../data/load';
 import { answerText, search } from '../data/search';
 import { href } from '../lib/router';
 import { useApp } from '../state';
-import { SITE_NAME } from '../config';
+import { ISBN_LOOKUP, SITE_NAME } from '../config';
 import { AnswerBanner, LiveAnswer } from '../ui/AnswerBanner';
+import { IsbnSuggestions, useIsbnVerdict } from '../ui/IsbnSuggestions';
 import { PartialNote, partialText } from '../ui/PartialNote';
 import { ResultRow } from '../ui/ResultRow';
 import { SearchDock } from '../ui/SearchDock';
@@ -14,7 +15,10 @@ import { StatusPill } from '../ui/StatusPill';
 export function SearchPane({ selectedId, autoFocus }: { selectedId?: string; autoFocus?: boolean }) {
   const { load, loading, query, setQuery, wide, scanHint } = useApp();
   const answer = useMemo(() => (load ? search(load.catalogue, query) : null), [load, query]);
-  const text = answer ? answerText(answer) : null;
+  const isbn = ISBN_LOOKUP && answer?.kind === 'missing' ? answer.isbn : null;
+  const verdict = useIsbnVerdict(load?.catalogue ?? null, isbn);
+  const text = verdict ?? (answer ? answerText(answer) : null);
+  const tone = verdict?.tone ?? 'missing';
   const total = load?.sources.length ?? 0;
   const loaded = load ? loadedCount(load.sources) : 0;
   const partial = load ? isPartial(load) : false;
@@ -63,23 +67,31 @@ export function SearchPane({ selectedId, autoFocus }: { selectedId?: string; aut
 
         {answer?.kind === 'missing' && text && (
           <>
-            <AnswerBanner tone="missing" heading={text.heading} sub={text.sub}>
-              {partial && <PartialNote text={partialText(total - loaded, total)} />}
+            <AnswerBanner tone={tone} heading={text.heading} sub={text.sub}>
+              {partial && tone !== 'owned' && <PartialNote text={partialText(total - loaded, total)} />}
+              {verdict?.state === 'failed' && (
+                <button type="button" class="btn secondary small" onClick={verdict.retry}>
+                  Try again
+                </button>
+              )}
             </AnswerBanner>
-            <div class="tips">
-              <div class="section-label">Try</div>
-              <ul>
-                <li>Just the author’s surname</li>
-                <li>Fewer words from the title</li>
-                <li>Scanning the barcode on the back</li>
-              </ul>
-            </div>
+            {verdict && <IsbnSuggestions verdict={verdict} chevron={!wide} selectedId={selectedId} onSearch={setQuery} />}
+            {tone !== 'owned' && tone !== 'maybe' && (
+              <div class="tips">
+                <div class="section-label">Try</div>
+                <ul>
+                  <li>Just the author’s surname</li>
+                  <li>Fewer words from the title</li>
+                  <li>Scanning the barcode on the back</li>
+                </ul>
+              </div>
+            )}
           </>
         )}
         <LiveAnswer
           text={
             text
-              ? `${text.heading}. ${text.sub}.${answer?.kind === 'missing' && partial ? ' ' + partialText(total - loaded, total) : ''}`
+              ? `${text.heading.replace(/…$/, '')}. ${text.sub.replace(/\.$/, '')}.${answer?.kind === 'missing' && partial && tone !== 'owned' ? ' ' + partialText(total - loaded, total) : ''}`
               : ''
           }
         />

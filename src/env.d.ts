@@ -5,4 +5,5 @@ interface ImportMetaEnv {
   readonly VITE_SITE_NAME?: string;
   readonly VITE_SITE_PURPOSE?: string;
   readonly VITE_COVERS?: string;
+  readonly VITE_ISBN_LOOKUP?: string;
 }

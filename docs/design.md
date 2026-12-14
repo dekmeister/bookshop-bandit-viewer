@@ -29,7 +29,7 @@ Colours are named by role, never used by hex value.
 | Text | `ink`, `ink-2`, `muted` | Primary, secondary, meta (author, year). `icon-muted` is for icons only, never text |
 | Action | `accent`, `accent-hover`, `accent-tint`, `focus-ring` | Links, the search field, the scan button, the active tab, selected rows |
 | Owned | `owned` | Yes: banner, pill, series badges. White text on it |
-| Missing | `missing`, `missing-ink`, `missing-tint`, `warn-ink` | No, gaps, and the partial-data note |
+| Missing | `missing`, `missing-ink`, `missing-tint`, `warn-ink` | No, maybe, gaps, and the partial-data note |
 | Status | `dot-ok`, `dot-warn` | Status dots, always next to text |
 
 Every text pairing meets WCAG 2.2 AA (4.5:1). Covers without an image get a
@@ -51,17 +51,22 @@ book keeps its colour, with the title and author in white.
 
 ## Components
 
-There are ten building blocks: `AnswerBanner`, `PartialNote`, `SearchDock`,
+There are eleven building blocks: `AnswerBanner`, `PartialNote`, `SearchDock`,
 `ResultRow`, `Cover` / `CoverPlaceholder`, `StatusPill`, `OwnedPill`,
-`SeriesRow`, `SeriesBar` and `Nav` (tab bar or rail). Each takes plain data and
-knows nothing about merging. A few rules hold across them:
+`SeriesRow`, `SeriesBar`, `IsbnSuggestions` and `Nav` (tab bar or rail). Each
+takes plain data and knows nothing about merging. A few rules hold across them:
 
 - A result row is one link to the book. Rows share a single card, with dividers
   between them.
-- The partial-data note appears only inside a "not found" banner, never as a
-  toast or on its own.
+- The partial-data note appears only inside a banner that isn't "owned", never
+  as a toast or on its own.
 - Owned and missing always differ in fill, icon (tick or dash) **and** words,
   never in colour alone.
+- For an ISBN that isn't on the shelf, the banner follows the lookup: owned
+  (another edition is here), maybe (tinted, question mark), missing, or unsure
+  (dashed, warning triangle: still checking, not recognised, or couldn't
+  check). Only a shared Open Library work turns it green. The suggestions below
+  name the book Open Library has for the ISBN before listing anything.
 - A missing series row is not a link, because a book that isn't owned has no
   page.
 
@@ -102,6 +107,9 @@ Collections are "Collection 1", "Collection 2", never named by place.
 | Owned | Already on the shelf · N books match “…” / Closest match for “…” / Matched by ISBN |
 | Not found | Not in the collection yet · Nothing matches “…” |
 | No match, under three characters | No search results yet · Keep typing to check the shelf for “…” |
+| ISBN, other edition | On the shelf in another edition · You may already have this |
+| ISBN, no answer | Checking other editions… · ISBN not recognised · Couldn’t check this ISBN |
+| Under an ISBN answer | This ISBN is *title* by author. · On the shelf · Is it this one? · Similar titles on the shelf · No similar titles found. |
 | Partial data | One collection didn’t load, so this may be incomplete. Try again before buying. |
 | Series | 4 of 7 on the shelf · Not on the shelf · Title not in the catalogue |
 

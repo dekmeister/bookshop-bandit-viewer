@@ -14,6 +14,7 @@ import { chromium } from 'playwright';
 import { existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
+import { stubLookup } from './stub-lookup.mjs';
 
 const BASE = process.env.BASE ?? 'http://localhost:4173/';
 const OUT = new URL('../screenshots/', import.meta.url).pathname;
@@ -50,6 +51,10 @@ const shots = partial
       ['B-Search-NotFound', PHONE, '#/?q=the%20lathe%20of%20heaven'],
       ['B-Search-Fuzzy', PHONE, '#/?q=piranisi'],
       ['B-Search-ISBN', PHONE, '#/?q=9781250229861'],
+      ['B-Search-ISBN-Edition', PHONE, '#/?q=9780143111597', async (p) => p.waitForSelector('.suggestions cite')],
+      ['B-Search-ISBN-Missing', PHONE, '#/?q=9780141439518', async (p) => p.waitForSelector('.suggestions cite')],
+      ['B-Search-ISBN-SameWork', PHONE, '#/?q=9781408891384', async (p) => p.waitForSelector('.suggestions cite')],
+      ['B-Search-ISBN-Unknown', PHONE, '#/?q=9780306406157', async (p) => p.waitForSelector('text=ISBN not recognised')],
       ['B-Detail', PHONE, 'work:The Left Hand of Darkness'],
       ['B-Detail-Cover', PHONE, 'work:Network Effect'],
       ['B-Detail-Merged', PHONE, 'work:Piranesi'],
@@ -102,6 +107,7 @@ async function resolve(page, target) {
 
 for (const [name, viewport, target, action] of shots) {
   const context = await browser.newContext({ viewport, deviceScaleFactor: 2, hasTouch: viewport.width < 900 });
+  await stubLookup(context);
   const page = await context.newPage();
   page.on('console', (m) => {
     if (m.type() === 'error' && !(partial && /404/.test(m.text()))) problems.push(`${name}: console: ${m.text()}`);

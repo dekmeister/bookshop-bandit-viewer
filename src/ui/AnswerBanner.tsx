@@ -1,7 +1,8 @@
 /**
  * AnswerBanner: says plainly whether a book is owned. Always directly above
- * the results. Owned and missing differ in fill, icon and words, not colour
- * alone. A missing answer carries the PartialNote whenever a collection failed.
+ * the results. The tones differ in fill or border, icon and words, not colour
+ * alone. "maybe" and "unsure" only follow an ISBN lookup (VW-14). Any answer
+ * but "owned" carries the PartialNote whenever a collection failed.
  *
  * Announcements: screen readers hear the heading and sub-line through
  * <LiveAnswer>, throttled to once per 500 ms of typing, rather than every
@@ -9,15 +10,18 @@
  */
 import type { ComponentChildren } from 'preact';
 import { useThrottled } from '../lib/hooks';
-import { DashIcon, TickIcon } from './icons';
+import { DashIcon, QuestionIcon, TickIcon, WarningIcon } from './icons';
 
-export function AnswerBanner(props: { tone: 'owned' | 'missing'; heading: string; sub: string; children?: ComponentChildren }) {
+const ICONS = { owned: TickIcon, maybe: QuestionIcon, missing: DashIcon, unsure: WarningIcon };
+
+export function AnswerBanner(props: { tone: keyof typeof ICONS; heading: string; sub: string; children?: ComponentChildren }) {
   const { tone, heading, sub, children } = props;
+  const Icon = ICONS[tone];
   return (
     <section class={`answer ${tone}`} aria-label="Answer">
       <div class="answer-main">
         <div class="answer-disc" aria-hidden="true">
-          {tone === 'owned' ? <TickIcon size={22} /> : <DashIcon size={22} />}
+          <Icon size={22} />
         </div>
         <div class="answer-text">
           <div class="answer-heading">{heading}</div>

@@ -35,6 +35,7 @@ export interface Work {
   /** "Ursula K. Le Guin" or "Neil Gaiman and Terry Pratchett" */
   authorLine: string;
   series: { key: string; name: string; index: string | null; num: number | null } | null;
+  olWorkKey: string | null;
   editions: EditionView[];
   formats: string[];
   genres: string[];
@@ -129,6 +130,7 @@ function toWork(m: MergedWork): Work {
     authors: shown,
     authorLine: joinNames(shown.map((p) => p.name)),
     series,
+    olWorkKey: m.ol_work_key ?? null,
     editions,
     formats: [...new Set(editions.map((e) => e.format).filter((f): f is string => !!f))],
     genres: m.tags?.genre ?? [],

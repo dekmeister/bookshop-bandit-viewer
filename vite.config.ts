@@ -4,6 +4,8 @@ import preact from '@preact/preset-vite';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join, normalize, resolve } from 'node:path';
 import { coverMode } from './src/lib/covers';
+import { LOOKUP_ORIGIN } from './src/data/lookup';
+import { lookupEnabled } from './src/lib/flags';
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string };
 
@@ -22,8 +24,9 @@ const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 
 // cover URLs redirect to archive.org, so both are needed.
 const DEFAULT_IMG_SRC = 'https://covers.openlibrary.org https://archive.org https://*.archive.org';
 
-const csp = (imgSrc: string) => [
+const csp = (imgSrc: string, connectSrc: string) => [
   "default-src 'self'",
+  `connect-src 'self' ${connectSrc}`.trim(),
   `img-src 'self' data: blob: ${imgSrc}`.trim(),
   "object-src 'none'",
   "base-uri 'self'",
@@ -80,10 +83,12 @@ export default defineConfig(({ mode }) => {
   // A site built without covers allows no image hosts beyond its own.
   const imgSrc = coverMode(env.VITE_COVERS) !== 'off' ? (env.VIEWER_IMG_SRC ?? DEFAULT_IMG_SRC) : '';
 
+  const connectSrc = lookupEnabled(env.VITE_ISBN_LOOKUP) ? LOOKUP_ORIGIN : '';
+
   return {
     base: './',
     define: { __APP_VERSION__: JSON.stringify(pkg.version) },
-    plugins: [preact(), devData(resolve(env.VIEWER_DATA || 'dev-data/sample')), cspMeta(csp(imgSrc))],
+    plugins: [preact(), devData(resolve(env.VIEWER_DATA || 'dev-data/sample')), cspMeta(csp(imgSrc, connectSrc))],
     build: {
       target: 'es2020',
       assetsInlineLimit: 0, // keep fonts and icons as files: nothing inline under the CSP

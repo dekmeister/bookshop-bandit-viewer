@@ -58,6 +58,11 @@ export const DashIcon = (p: P) => (
     <path d="M7 12h10" />
   </Svg>
 );
+export const QuestionIcon = (p: P) => (
+  <Svg width={2.4} {...p}>
+    <path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4M12 18h.01" />
+  </Svg>
+);
 export const ChevronRight = (p: P) => (
   <Svg {...p}>
     <path d="m9 6 6 6-6 6" />

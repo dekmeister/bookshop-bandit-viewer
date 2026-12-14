@@ -35,6 +35,7 @@ jobs:
           # Optional repository variables; empty means the built-in default.
           VITE_SITE_NAME: ${{ vars.VITE_SITE_NAME }}
           VITE_SITE_PURPOSE: ${{ vars.VITE_SITE_PURPOSE }}
+          VITE_ISBN_LOOKUP: ${{ vars.VITE_ISBN_LOOKUP }}
       - name: Package
         run: |
           cp deploy/htaccess dist/.htaccess
