@@ -108,6 +108,8 @@ h1:focus, h2:focus { outline: none; }
 .hint-note { font-size: 15px; font-weight: 600; color: var(--warn-ink); background: var(--missing-tint); padding: 12px; border-radius: 10px; }
 .checking { font-size: 15px; color: var(--muted); padding: 0 4px; }
 
+.no-results { padding: 0 4px; font-size: 15px; line-height: 1.4; color: var(--ink-2); overflow-wrap: anywhere; }
+.no-results-heading { font-size: 18px; font-weight: 700; color: var(--ink); }
 .tips { display: flex; flex-direction: column; gap: 8px; padding: 0 4px; font-size: 15px; color: var(--ink-2); line-height: 1.4; }
 .tips ul { display: flex; flex-direction: column; gap: 8px; }
 .tips li::before { content: "• "; }

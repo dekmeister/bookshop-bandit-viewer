@@ -46,6 +46,7 @@ const shots = partial
   : [
       ['B-Search-Empty', PHONE, '#/'],
       ['B-Search', PHONE, '#/?q=le%20guin'],
+      ['B-Search-Short', PHONE, '#/?q=zq'],
       ['B-Search-NotFound', PHONE, '#/?q=the%20lathe%20of%20heaven'],
       ['B-Search-Fuzzy', PHONE, '#/?q=piranisi'],
       ['B-Search-ISBN', PHONE, '#/?q=9781250229861'],

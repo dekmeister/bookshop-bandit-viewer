@@ -52,6 +52,15 @@ export function SearchPane({ selectedId, autoFocus }: { selectedId?: string; aut
           </>
         )}
 
+        {!empty && !load && <p class="checking" role="status">Checking the shelf…</p>}
+
+        {answer?.kind === 'short' && text && (
+          <div class="no-results">
+            <p class="no-results-heading">{text.heading}</p>
+            <p>{text.sub}</p>
+          </div>
+        )}
+
         {answer?.kind === 'missing' && text && (
           <>
             <AnswerBanner tone="missing" heading={text.heading} sub={text.sub}>

@@ -90,6 +90,10 @@ describe('search', () => {
   });
   it('says not found only from three characters', () => {
     expect(search(cat, 'zq').kind).toBe('short');
+    expect(answerText(search(cat, 'zq'))).toEqual({
+      heading: 'No search results yet',
+      sub: 'Keep typing to check the shelf for “zq”',
+    });
     expect(search(cat, 'zqx').kind).toBe('missing');
     expect(answerText(search(cat, 'the lathe of heaven'))).toEqual({
       heading: 'Not in the collection yet',

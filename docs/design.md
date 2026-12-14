@@ -101,16 +101,18 @@ Collections are "Collection 1", "Collection 2", never named by place.
 | Empty screen | Is it already on the shelf? |
 | Owned | Already on the shelf · N books match “…” / Closest match for “…” / Matched by ISBN |
 | Not found | Not in the collection yet · Nothing matches “…” |
+| No match, under three characters | No search results yet · Keep typing to check the shelf for “…” |
 | Partial data | One collection didn’t load, so this may be incomplete. Try again before buying. |
 | Series | 4 of 7 on the shelf · Not on the shelf · Title not in the catalogue |
 
 "Not found" waits until the query has three or more characters, so no red
-appears mid-word.
+appears mid-word. Until then, a query with no match gets a plain message with no
+banner, so the screen is never blank.
 
 ## Accessibility
 
-- The answer banner is the live region. Only its heading and count are read
-  out, at most once every 500 ms of typing.
+- Answers are announced through a live region: the banner's heading and count,
+  or the "no search results yet" message, at most once every 500 ms of typing.
 - Icon-only controls have labels. Covers are hidden from screen readers, since
   the row text already names the book.
 - Focus is always visible: a 4 px ring on the search field and a 2 px accent

@@ -8,7 +8,8 @@
  *  - With no such match, typo-tolerant matching runs; its results still count
  *    as owned, but the banner says "Closest match".
  *  - "Not found" needs three or more characters, to avoid a red flash while
- *    typing.
+ *    typing. A shorter query with no match says there are no results yet, so
+ *    the screen is never blank.
  */
 import type { Catalogue, Work } from './catalogue';
 import { asIsbn13, editDistance, fold, tokens } from './text';
@@ -103,7 +104,7 @@ export function search(cat: Catalogue, raw: string): Answer {
   return { kind: 'short', query };
 }
 
-/** Banner text for an answer: the heading and the sub-line. */
+/** Text for an answer: the heading and the sub-line. */
 export function answerText(a: Answer): { heading: string; sub: string } | null {
   if (a.kind === 'owned') {
     const n = a.results.length;
@@ -122,6 +123,9 @@ export function answerText(a: Answer): { heading: string; sub: string } | null {
       heading: 'Not in the collection yet',
       sub: a.isbn ? `No book with ISBN ${a.isbn}` : `Nothing matches “${a.query}”`,
     };
+  }
+  if (a.kind === 'short') {
+    return { heading: 'No search results yet', sub: `Keep typing to check the shelf for “${a.query}”` };
   }
   return null;
 }

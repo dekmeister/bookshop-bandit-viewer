@@ -54,7 +54,7 @@ experience, **Could** if worthwhile.
 | ID | Requirement | Priority | Verification |
 | --- | --- | --- | --- |
 | VW-01 | Search shall match titles, authors, series and ISBNs (10 or 13 digits) as the user types, with no submit step. | Must | Test |
-| VW-02 | An answer banner shall say plainly whether the book is owned. A typo-tolerant match counts as owned but says "Closest match". An ISBN is an exact lookup, never fuzzy. "Not found" shows only once the query has three or more characters. | Must | Test |
+| VW-02 | An answer banner shall say plainly whether the book is owned. A typo-tolerant match counts as owned but says "Closest match". An ISBN is an exact lookup, never fuzzy. "Not found" shows only once the query has three or more characters; before that, a query with no match says there are no results yet. | Must | Test |
 | VW-03 | Each book shall have a detail page showing its title, authors, year, editions and formats, cover or a generated placeholder, and series. Any source record id of the work shall open it. | Must | Screenshot check |
 | VW-04 | Browse shall list every book, grouped under headings for the current sort (letter, or decade by year). | Should | Screenshot check |
 | VW-05 | About shall state what the site is for and show each collection's status (loaded, out of date, didn't load) and its update date, naming collections only by number. | Must | Screenshot check |
