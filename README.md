@@ -9,6 +9,27 @@ from a scanned barcode.
 - Data contract and merge rules: `bookshop-bandit/SPEC.md` ("Multiple instances
   and merging") and `bookshop-bandit/schema/public/public.schema.json`
 
+## Screenshots
+
+On a tablet or desktop, results and the chosen book sit side by side:
+
+![Searching "le guin" on a tablet: a green "Already on the shelf" banner over four matching books, with The Left Hand of Darkness open alongside](docs/images/tablet-search-detail.png)
+
+On a phone: a search that finds books, one that doesn't, a book, and a series
+showing which volumes are missing.
+
+<p>
+  <img src="docs/images/phone-search-found.png" width="200" alt="Search for &quot;le guin&quot;: Already on the shelf, 4 books match">
+  <img src="docs/images/phone-search-not-found.png" width="200" alt="Search for &quot;the lathe of heaven&quot;: Not in the collection yet, with suggestions to try">
+  <img src="docs/images/phone-book.png" width="200" alt="Network Effect by Martha Wells: On the shelf, book 5 of The Murderbot Diaries, 4 of 7 on the shelf">
+  <img src="docs/images/phone-series.png" width="200" alt="The Murderbot Diaries: 4 of 7 on the shelf, with books 3, 6 and 7 marked not on the shelf">
+</p>
+
+All screenshots use the made-up sample collections in `dev-data/sample`. To
+refresh them, run `npm run screenshots` (below) and copy `B-iPad`, `B-Search`,
+`B-Search-NotFound`, `B-Detail-Cover` and `B-Series` into `docs/images/`, scaled
+to 1180 and 390 px wide.
+
 ## Development
 
 ```sh
