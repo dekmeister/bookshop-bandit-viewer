@@ -6,7 +6,7 @@ merges the public catalogues published by any number of
 from a scanned barcode.
 
 - Spec: [docs/spec.md](docs/spec.md) · design language: [docs/design.md](docs/design.md)
-- Data contract and merge rules: `bookshop-bandit/SPEC.md` ("Multiple instances
+- Data contract and merge rules: `bookshop-bandit/docs/spec.md` ("Multiple instances
   and merging") and `bookshop-bandit/schema/public/public.schema.json`
 
 ## Screenshots

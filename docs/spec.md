@@ -30,7 +30,7 @@ answers as you type a title, author, series or ISBN, or scan the barcode.
 bookshop-bandit defines the contract, and this spec doesn't repeat it:
 
 - The artefact format: `bookshop-bandit/schema/public/public.schema.json`
-- Merge keys, field conflicts and edge cases: `bookshop-bandit/SPEC.md`,
+- Merge keys, field conflicts and edge cases: `bookshop-bandit/docs/spec.md`,
   "Multiple instances and merging" (SC-05)
 
 The viewer reads `instances.json` from its own origin: one JSON object per line,

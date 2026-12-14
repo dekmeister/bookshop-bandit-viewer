@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 A static, read-only site (Vite + TypeScript + Preact) answering one question: *is this book already on the shelf?* It fetches the public catalogue artefacts published by any number of sibling `../bookshop-bandit` instances, merges them in the browser, and searches the result as you type or from a scanned barcode. No backend.
 
 Authorities, in order:
-- `../bookshop-bandit/SPEC.md` ("Multiple instances and merging") and `../bookshop-bandit/schema/public/public.schema.json`: data contract and merge rules.
+- `../bookshop-bandit/docs/spec.md` ("Multiple instances and merging") and `../bookshop-bandit/schema/public/public.schema.json`: data contract and merge rules.
 - `docs/spec.md`: what the viewer must do, as VW-xx (features) and VN-xx (non-functional) requirements. Code comments cite these IDs.
 - `docs/design.md`: the design language (principles, colour roles, components, layout, voice, accessibility). Exact values live in `src/styles/tokens.css` and the components themselves.
 - README "How it works": choices already made (work ids, what counts as not loaded, the optional `series` array). Don't re-decide these.
