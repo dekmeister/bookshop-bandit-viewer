@@ -81,6 +81,7 @@ experience, **Could** if worthwhile.
 | VN-08 | The main interface shall never use the words instance, artefact, source or merge, and shall never name a collection by place. | Must | Inspection |
 | VN-09 | The site name and purpose shall be set at build time, without code changes. | Should | Inspection |
 | VN-10 | The project shall be released under the MIT licence. | Must | Inspection |
+| VN-11 | Cover requests shall be light on the hosts that serve them: none when the site is built with `VITE_COVERS=off`, lazily loaded, at a size that suits where they are shown (smaller with `VITE_COVERS=small`), and not repeated after a failure in the same visit. When covers are shown, About shall credit Open Library with a link. | Must | Test + inspection |
 
 ## Verification
 

@@ -6,6 +6,7 @@ import { answerText, search } from '../src/data/search';
 import { seriesCard } from '../src/data/series';
 import { asIsbn13, editDistance, fold, isBooklandEan } from '../src/data/text';
 import type { Artefact } from '../src/data/types';
+import { coverFailed, coverMode, coverPixels, coverSrc, markCoverFailed } from '../src/lib/covers';
 
 const read = (p: string) => JSON.parse(readFileSync(new URL(`../dev-data/sample/${p}`, import.meta.url), 'utf8'));
 const home: Artefact = read('instances/home/catalogue.json');
@@ -178,5 +179,36 @@ describe('loading', () => {
     const r = await loadAll({ base: 'http://y/', fetchImpl: fakeFetch, now: NOW });
     expect(r.listError).toMatch(/404/);
     expect(isPartial(r)).toBe(true);
+  });
+});
+
+describe('covers', () => {
+  it('reads on, small or off from the build setting', () => {
+    for (const v of [undefined, '', 'on', 'yes', 'large']) expect(coverMode(v)).toBe('on');
+    for (const v of ['small', 'SMALL', ' small ']) expect(coverMode(v)).toBe('small');
+    for (const v of ['off', 'OFF', 'false', '0', 'no', ' off ']) expect(coverMode(v)).toBe('off');
+  });
+  it('asks for smaller covers in small mode', () => {
+    expect([coverPixels('on', 'list'), coverPixels('on', 'page')]).toEqual(['M', 'L']);
+    expect([coverPixels('small', 'list'), coverPixels('small', 'page')]).toEqual(['S', 'M']);
+  });
+  it('asks Open Library for the size shown, and for a 404 when unknown', () => {
+    expect(coverSrc('https://covers.openlibrary.org/b/id/10519449-L.jpg', 'M')).toBe(
+      'https://covers.openlibrary.org/b/id/10519449-M.jpg?default=false',
+    );
+    expect(coverSrc('https://covers.openlibrary.org/b/isbn/9780441478125-L.jpg?default=true', 'L')).toBe(
+      'https://covers.openlibrary.org/b/isbn/9780441478125-L.jpg?default=true',
+    );
+  });
+  it('leaves other hosts and bad URLs alone', () => {
+    const g = 'https://books.google.com/books/content?id=x&zoom=1';
+    expect(coverSrc(g, 'M')).toBe(g);
+    expect(coverSrc('not a url', 'M')).toBe('not a url');
+  });
+  it('remembers failed covers for the visit', () => {
+    const src = 'https://covers.openlibrary.org/b/id/1-M.jpg?default=false';
+    expect(coverFailed(src)).toBe(false);
+    markCoverFailed(src);
+    expect(coverFailed(src)).toBe(true);
   });
 });

@@ -128,7 +128,8 @@ Build-time settings come from the shell or a `.env` file (copy `.env.example`):
 | --- | --- |
 | `VITE_SITE_NAME` | `Our bookshelf` |
 | `VITE_SITE_PURPOSE` | First sentence of About |
-| `VIEWER_IMG_SRC` | `https://covers.openlibrary.org https://archive.org https://*.archive.org` |
+| `VITE_COVERS` | `on`; `small` asks for smaller covers to save bandwidth; `off` shows placeholders and requests nothing from Open Library |
+| `VIEWER_IMG_SRC` | `https://covers.openlibrary.org https://archive.org https://*.archive.org` (empty when `VITE_COVERS=off`) |
 
 ## How it works
 
@@ -144,3 +145,12 @@ Build-time settings come from the shell or a `.env` file (copy `.env.example`):
   `title` and `year`). Without one, it falls back to the numbers the books carry.
 - Routes are hash-based (`#/work/<id>`, `#/series/<key>`, `#/author/<key>`,
   `#/browse`, `#/about`, `#/scan`, `#/debug`), so any static host works.
+- The only requests to other sites are cover images, which each visitor's
+  browser loads from Open Library. Lookups, batching and API keys belong to
+  bookshop-bandit, which stores each cover by Open Library cover id: those URLs
+  are not rate-limited, unlike covers by ISBN. Covers load lazily, at Open
+  Library's medium size in lists and large on a book's page, and one that fails
+  is not asked for again in that visit. Build with `VITE_COVERS=small` for
+  Open Library's small size in lists and medium on a book's page, or
+  `VITE_COVERS=off` to request none. About credits Open Library, as it asks,
+  whenever covers are on.

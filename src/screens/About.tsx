@@ -4,9 +4,10 @@ import { STALE_DAYS } from '../data/merge';
 import { numberWord, shortDate } from '../lib/format';
 import { href } from '../lib/router';
 import { useApp } from '../state';
-import { SITE_PURPOSE } from '../config';
+import { COVERS, SITE_PURPOSE } from '../config';
 
 const REPO_VIEWER = 'https://github.com/dekmeister/bookshop-bandit-viewer';
+const OPEN_LIBRARY = 'https://openlibrary.org';
 const REPO_BANDIT = 'https://github.com/dekmeister/bookshop-bandit';
 
 function describe(s: SourceStatus): { detail: string; state: string; warn: boolean } {
@@ -71,7 +72,17 @@ export function About() {
       </section>
       <section class="about-section" aria-labelledby="privacy-title">
         <h2 class="h2" id="privacy-title">Privacy</h2>
-        <p class="body-2">No cookies, accounts or tracking. Covers may load from Open Library, which then sees your IP address.</p>
+        <p class="body-2">
+          No cookies, accounts or tracking.
+          {COVERS === 'off' ? (
+            ' Nothing loads from other sites.'
+          ) : (
+            <>
+              {' '}Covers come from <a href={OPEN_LIBRARY} rel="noopener">Open Library</a>, which then sees your IP
+              address.
+            </>
+          )}
+        </p>
       </section>
       <section class="about-section" aria-labelledby="code-title">
         <h2 class="h2" id="code-title">Code</h2>
